@@ -61,6 +61,37 @@ Mystery Box kan individueel of samen met vrienden
 worden gespeeld. Het doel is om met logisch nadenken
 en het oplossen van puzzels het mysterie te ontrafelen.
 
+## Klantwens
+
+Onze mogelijke klanten zijn mensen die op zoek zijn
+naar een leuke en originele activiteit voor bijvoorbeeld
+een verjaardag, feestje of vriendengroep.
+
+De klant wil een interactieve en gebruiksvriendelijke
+escape room waarin spelers verschillende mysteries
+kunnen oplossen. Hierbij moeten spelers aanwijzingen
+verzamelen, puzzels oplossen en geheime codes kraken
+om uiteindelijk het mysterie te ontrafelen.
+
+Daarnaast willen we de mogelijkheid bieden om
+gepersonaliseerde Mystery Box-spellen te maken,
+waarbij bijvoorbeeld namen, verhalen en aanwijzingen
+kunnen worden aangepast aan de wensen van de klant.
+
+Het is belangrijk dat het spel eenvoudig te openen
+is, goed werkt en een leuke uitdaging biedt voor
+de spelers.
+
+## Hoofdissues
+
+Hieronder staan de vier hoofdissues van ons project.
+Via deze Issues houden we de ontwikkeling en
+voortgang van Mystery Box bij.
+
+- [D) Klantvraag en ontwerp](https://github.com/TEAM/REPO/issues/NUMMER-D)
+- [E) Bouw en eerste tests](https://github.com/TEAM/REPO/issues/NUMMER-E)
+- [I) Verbetering en hertests](https://github.com/TEAM/REPO/issues/NUMMER-I)
+- [M) Uitleg en samenwerking](https://github.com/TEAM/REPO/issues/NUMMER-M)
 
 ## Teamleden en rolverdeling
 
