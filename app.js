@@ -18,14 +18,34 @@
  * app.js zoekt elementen via data-attributen, dus id's en classes zijn vrij te kiezen.
  *
  *   Schermen (alleen het actieve scherm is zichtbaar):
- *     <section data-scherm="start">   startscherm
+ *     <section data-scherm="home">    startscherm met alle dossiers
+ *     <section data-scherm="maker">   persoonlijke Mystery Box maken (link voor een klant)
+ *     <section data-scherm="start">   intro van Dossier 001
  *     <section data-scherm="kamer">   de interactieve kamer
  *     <section data-scherm="laptop">  puzzel 1
  *     <section data-scherm="briefje"> puzzel 2
  *     <section data-scherm="kluis">   puzzel 3
  *     <section data-scherm="einde">   eindscherm / certificaat
  *
- *   Startscherm:
+ *   Navigatie:
+ *     <button data-actie="home">           naar het startscherm
+ *     <button data-actie="kies-dossier">   Dossier 001 spelen (of verder waar je was)
+ *     <button data-actie="maker">          naar de maker van persoonlijke Mystery Boxen
+ *
+ *   Maker (persoonlijke Mystery Box):
+ *     <form data-maker-form> met <input name="voor">, <input name="van">, <textarea name="bericht">
+ *     <input data-maker-link readonly>              hier verschijnt de link
+ *     <button data-actie="kopieer-link">, <button data-actie="probeer-persoonlijk">
+ *     <p data-maker-melding></p>
+ *     <div data-voorbeeld hidden> ... <button data-actie="stop-voorbeeld"> </div>
+ *
+ *   Persoonlijke teksten (worden automatisch gevuld of verborgen):
+ *     data-persoonlijk       alleen zichtbaar bij een persoonlijke box
+ *     data-niet-persoonlijk  alleen zichtbaar bij een gewone box
+ *     data-p-voor, data-p-van, data-p-bericht        tekst uit de link
+ *     data-p-van-regel, data-p-bericht-blok          verborgen als dat veld leeg is
+ *
+ *   Intro van het dossier:
  *     <input data-spelernaam>                       (optioneel) naam van de speler
  *     <button data-actie="start">Open het dossier</button>
  *
@@ -116,6 +136,10 @@ export const PUNTEN = {
   geenBonusNa: 20 * 60 * 1000, // na 20 minuten: geen bonus meer
 };
 
+// Persoonlijke Mystery Box: velden in de link en hun maximale lengte
+// Voorbeeld: index.html?voor=Lisa&van=Sam&bericht=Gefeliciteerd!
+export const MAX_LENGTE = { voor: 30, van: 30, bericht: 200 };
+
 const OPSLAG_SLEUTEL = "mysterybox-dossier-" + DOSSIER.nummer;
 
 // ===========================================================================
@@ -183,13 +207,44 @@ export function berekenScore({ aantalOpgelost, fouteGokken, hints, speeltijdMs }
   return Math.max(0, score);
 }
 
+/**
+ * Leest de persoonlijke gegevens uit het stukje na het vraagteken in de link.
+ * leesPersonalisatie("?voor=Lisa&bericht=Hoera") → { voor: "Lisa", van: "", bericht: "Hoera" }
+ * Geeft null als er geen naam én geen boodschap in staat (dan is het een gewone Mystery Box).
+ * Te lange tekst wordt afgekapt.
+ */
+export function leesPersonalisatie(zoektekst) {
+  const params = new URLSearchParams(zoektekst || "");
+  const gegevens = {};
+  for (const veld of Object.keys(MAX_LENGTE)) {
+    gegevens[veld] = (params.get(veld) || "").trim().slice(0, MAX_LENGTE[veld]);
+  }
+  return gegevens.voor || gegevens.bericht ? gegevens : null;
+}
+
+/**
+ * Maakt de link die je naar een klant stuurt.
+ * maakPersoonlijkeLink("https://site.nl/index.html", { voor: "Lisa" }) → "https://site.nl/index.html?voor=Lisa"
+ */
+export function maakPersoonlijkeLink(basisUrl, gegevens) {
+  const url = new URL(basisUrl);
+  url.search = "";
+  url.hash = "";
+  for (const veld of Object.keys(MAX_LENGTE)) {
+    const waarde = String(gegevens[veld] || "").trim().slice(0, MAX_LENGTE[veld]);
+    if (waarde) url.searchParams.set(veld, waarde);
+  }
+  return url.toString();
+}
+
 // ===========================================================================
 // 3. HET SPEL
 // ===========================================================================
 
-function legeStaat() {
+function legeStaat(persoonlijk = null) {
   const perPuzzel = (waarde) => Object.fromEntries(PUZZELS.map((p) => [p.id, waarde]));
   return {
+    persoonlijk, // null of { voor, van, bericht }
     spelernaam: "",
     startTijd: null,
     eindTijd: null,
@@ -213,7 +268,10 @@ export function maakSpel(opties = {}) {
     if (!opslag) return null;
     try {
       const tekst = opslag.getItem(OPSLAG_SLEUTEL);
-      return tekst ? JSON.parse(tekst) : null;
+      if (!tekst) return null;
+      const geladen = JSON.parse(tekst);
+      if (!("persoonlijk" in geladen)) geladen.persoonlijk = null; // oude opslag
+      return geladen;
     } catch {
       return null;
     }
@@ -230,10 +288,29 @@ export function maakSpel(opties = {}) {
 
   const spel = {
     start(naam = "") {
-      staat = legeStaat();
-      staat.spelernaam = String(naam).trim() || "Detective";
+      const persoonlijk = staat.persoonlijk;
+      staat = legeStaat(persoonlijk);
+      staat.spelernaam =
+        String(naam).trim() || (persoonlijk && persoonlijk.voor) || "Detective";
       staat.startTijd = nu();
       bewaar();
+    },
+
+    /**
+     * Maakt van dit spel een persoonlijke Mystery Box (of weer een gewone met null).
+     * Als de gegevens veranderen, begint het spel opnieuw.
+     */
+    zetPersoonlijk(gegevens) {
+      const nieuw = gegevens || null;
+      if (JSON.stringify(nieuw) === JSON.stringify(staat.persoonlijk)) return false;
+      staat = legeStaat(nieuw);
+      bewaar();
+      return true;
+    },
+
+    /** De persoonlijke gegevens, of null bij een gewone Mystery Box. */
+    persoonlijk() {
+      return staat.persoonlijk ? { ...staat.persoonlijk } : null;
     },
 
     isGestart() {
@@ -338,11 +415,14 @@ export function maakSpel(opties = {}) {
         tijd: formatTijd(spel.speeltijd()),
         score: spel.score(),
         datum: new Date(staat.eindTijd !== null ? staat.eindTijd : nu()).toLocaleDateString("nl-NL"),
+        bericht: staat.persoonlijk ? staat.persoonlijk.bericht : "",
+        van: staat.persoonlijk ? staat.persoonlijk.van : "",
       };
     },
 
+    /** Opnieuw spelen. Een persoonlijke Mystery Box blijft persoonlijk. */
     reset() {
-      staat = legeStaat();
+      staat = legeStaat(staat.persoonlijk);
       bewaar();
     },
 
@@ -359,12 +439,19 @@ export function maakSpel(opties = {}) {
 // 4. KOPPELING MET DE HTML
 // ===========================================================================
 
-export function koppelAanPagina(spel, doc = document) {
+/**
+ * opties.zoektekst – het stukje na het vraagteken in de link (location.search)
+ * opties.basisUrl  – adres van de pagina, nodig om persoonlijke links te maken
+ */
+export function koppelAanPagina(spel, doc = document, opties = {}) {
   let timer = null;
+  let voorbeeldModus = false; // true als de maker een persoonlijke box test
 
   const alle = (selector, binnen = doc) => Array.from(binnen.querySelectorAll(selector));
   const zet = (selector, tekst, binnen = doc) =>
     alle(selector, binnen).forEach((el) => (el.textContent = tekst));
+  const verberg = (selector, verbergen) =>
+    alle(selector).forEach((el) => (el.hidden = verbergen));
 
   function toonScherm(naam) {
     alle("[data-scherm]").forEach((scherm) => {
@@ -373,6 +460,33 @@ export function koppelAanPagina(spel, doc = document) {
     if (naam === "kamer") werkKamerBij();
     if (zoekPuzzel(naam)) vulPuzzelScherm(naam);
     if (naam === "einde") vulEindscherm();
+    if (naam === "maker") werkLinkBij();
+    if (typeof window !== "undefined" && window.scrollTo) {
+      try { window.scrollTo(0, 0); } catch { /* niet belangrijk */ }
+    }
+  }
+
+  /** Naar het dossier: verder waar de speler was. */
+  function naarDossier() {
+    if (spel.isKlaar()) toonScherm("einde");
+    else if (spel.isGestart()) toonScherm("kamer");
+    else toonScherm("start");
+  }
+
+  /** Laat de persoonlijke teksten zien of verbergt ze. */
+  function pasPersoonlijkToe() {
+    const p = spel.persoonlijk();
+    verberg("[data-persoonlijk]", !p);
+    verberg("[data-niet-persoonlijk]", !!p);
+    verberg("[data-p-van-regel]", !(p && p.van));
+    verberg("[data-p-bericht-blok]", !(p && p.bericht));
+    verberg("[data-voorbeeld]", !voorbeeldModus);
+    zet("[data-p-voor]", p ? p.voor : "");
+    zet("[data-p-van]", p ? p.van : "");
+    zet("[data-p-bericht]", p ? p.bericht : "");
+
+    const naamVeld = doc.querySelector("[data-spelernaam]");
+    if (naamVeld) naamVeld.value = p && p.voor ? p.voor : "";
   }
 
   function werkKamerBij() {
@@ -421,6 +535,7 @@ export function koppelAanPagina(spel, doc = document) {
     zet("[data-eind-score]", String(r.score));
     zet("[data-eind-datum]", r.datum);
     zet("[data-timer]", r.tijd);
+    pasPersoonlijkToe();
   }
 
   function startTimer() {
@@ -435,23 +550,106 @@ export function koppelAanPagina(spel, doc = document) {
     timer = null;
   }
 
+  // --- Maker van persoonlijke Mystery Boxen ---
+  function makerGegevens() {
+    const form = doc.querySelector("[data-maker-form]");
+    const gegevens = {};
+    for (const veld of Object.keys(MAX_LENGTE)) {
+      const el = form ? form.querySelector(`[name="${veld}"]`) : null;
+      gegevens[veld] = el ? el.value : "";
+    }
+    return gegevens;
+  }
+
+  function huidigeLink() {
+    const basis = opties.basisUrl || "https://jullie-site.github.io/mystery-box/index.html";
+    return maakPersoonlijkeLink(basis, makerGegevens());
+  }
+
+  function werkLinkBij() {
+    const p = leesPersonalisatie(new URL(huidigeLink()).search);
+    alle("[data-maker-link]").forEach((el) => {
+      el.value = p ? huidigeLink() : "";
+      el.placeholder = "Vul een naam of boodschap in";
+    });
+    zet("[data-maker-melding]", "");
+  }
+
+  async function kopieerLink() {
+    const veld = doc.querySelector("[data-maker-link]");
+    if (!veld || !veld.value) {
+      zet("[data-maker-melding]", "Vul eerst een naam of boodschap in.");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(veld.value);
+      zet("[data-maker-melding]", "Link gekopieerd! Stuur hem naar de klant.");
+    } catch {
+      veld.select();
+      zet("[data-maker-melding]", "Kopiëren lukte niet automatisch: de link is geselecteerd, druk op Ctrl+C.");
+    }
+  }
+
+  function probeerVoorbeeld() {
+    const p = leesPersonalisatie(new URL(huidigeLink()).search);
+    if (!p) {
+      zet("[data-maker-melding]", "Vul minstens een naam of een geheime boodschap in.");
+      return;
+    }
+    voorbeeldModus = true;
+    spel.zetPersoonlijk(p);
+    spel.reset();
+    stopTimer();
+    zet("[data-timer]", "00:00");
+    pasPersoonlijkToe();
+    toonScherm("start");
+  }
+
+  function stopVoorbeeld() {
+    voorbeeldModus = false;
+    spel.zetPersoonlijk(null);
+    stopTimer();
+    zet("[data-timer]", "00:00");
+    pasPersoonlijkToe();
+  }
+
   // --- Klikken (één luisteraar voor de hele pagina) ---
   doc.addEventListener("click", (event) => {
     const el = event.target.closest("[data-actie], [data-open], [data-hint]");
     if (!el) return;
+    const actie = el.dataset.actie;
 
-    if (el.dataset.actie === "start") {
+    if (actie === "start") {
       const naamVeld = doc.querySelector("[data-spelernaam]");
       spel.start(naamVeld ? naamVeld.value : "");
       startTimer();
       toonScherm("kamer");
-    } else if (el.dataset.actie === "terug") {
+    } else if (actie === "home") {
+      if (spel.persoonlijk() && !voorbeeldModus) {
+        naarDossier(); // een klant met een persoonlijke link ziet geen winkel
+      } else {
+        if (voorbeeldModus) stopVoorbeeld();
+        toonScherm("home");
+      }
+    } else if (actie === "kies-dossier") {
+      naarDossier();
+    } else if (actie === "maker") {
+      toonScherm("maker");
+    } else if (actie === "kopieer-link") {
+      kopieerLink();
+    } else if (actie === "probeer-persoonlijk") {
+      probeerVoorbeeld();
+    } else if (actie === "stop-voorbeeld") {
+      stopVoorbeeld();
+      toonScherm("maker");
+    } else if (actie === "terug") {
       toonScherm("kamer");
-    } else if (el.dataset.actie === "opnieuw") {
+    } else if (actie === "opnieuw") {
       spel.reset();
       stopTimer();
       zet("[data-timer]", "00:00");
-      toonScherm("start");
+      pasPersoonlijkToe();
+      toonScherm(spel.persoonlijk() ? "start" : "home");
     } else if (el.dataset.open) {
       const id = el.dataset.open;
       if (spel.isBeschikbaar(id)) {
@@ -471,8 +669,18 @@ export function koppelAanPagina(spel, doc = document) {
     }
   });
 
+  // --- Live de link bijwerken tijdens het typen in de maker ---
+  doc.addEventListener("input", (event) => {
+    if (event.target.closest("[data-maker-form]")) werkLinkBij();
+  });
+
   // --- Antwoorden versturen ---
   doc.addEventListener("submit", (event) => {
+    if (event.target.closest("[data-maker-form]")) {
+      event.preventDefault();
+      probeerVoorbeeld();
+      return;
+    }
     const form = event.target.closest("[data-puzzel-form]");
     if (!form) return;
     event.preventDefault();
@@ -500,14 +708,22 @@ export function koppelAanPagina(spel, doc = document) {
     }
   });
 
-  // --- Beginscherm kiezen (verder spelen na verversen van de pagina) ---
+  // --- Beginscherm kiezen ---
+  const uitLink = leesPersonalisatie(opties.zoektekst || "");
+  if (uitLink) {
+    spel.zetPersoonlijk(uitLink); // begint alleen opnieuw als het een andere link is
+  } else if (spel.persoonlijk()) {
+    spel.zetPersoonlijk(null); // geen persoonlijke link meer: gewone Mystery Box
+  }
+  pasPersoonlijkToe();
+
   if (spel.isKlaar()) {
     toonScherm("einde");
   } else if (spel.isGestart()) {
     startTimer();
     toonScherm("kamer");
   } else {
-    toonScherm("start");
+    toonScherm(uitLink ? "start" : "home");
   }
 }
 
@@ -529,7 +745,12 @@ if (typeof document !== "undefined" && document.querySelector) {
 
   const begin = () => {
     // Alleen koppelen als er spelschermen op de pagina staan (niet op een testpagina)
-    if (document.querySelector("[data-scherm]")) koppelAanPagina(spel);
+    if (document.querySelector("[data-scherm]")) {
+      koppelAanPagina(spel, document, {
+        zoektekst: window.location.search,
+        basisUrl: window.location.href,
+      });
+    }
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", begin);
