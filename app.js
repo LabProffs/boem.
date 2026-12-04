@@ -84,41 +84,41 @@ export const DOSSIER = {
 export const PUZZELS = [
   {
     id: "laptop",
-    titel: "De beveiligingsbeelden",
-    antwoord: "4972",
+    titel: "Het beveiligingslogboek",
+    antwoord: "49725",
     vereist: null, // eerste puzzel, meteen beschikbaar
     hints: [
-      "Kijk eerst naar de tijdstippen, niet naar de cijfers.",
-      "De vroegste gebeurtenis was om 20:13.",
-      "De code begint met een 4.",
+      "Niet elke gebeurtenis vond plaats in het LAB.",
+      "Let op de tijdnotatie: 8:13 PM is hetzelfde als 20:13.",
+      "Je hebt vijf cijfers nodig. De code begint met 49.",
     ],
     bewijsstuk:
-      "Toegang verleend! Op het bureaublad staat een bestand met een vreemd bericht: NDVW. " +
-      "Daaronder staat: 'Iedere letter is drie plaatsen vooruitgeschoven.'",
+      "Toegang verleend! Op het bureaublad staat een notitie: 'Het briefje op tafel is versleuteld. " +
+      "De sleutel is het laatste cijfer van deze toegangscode.'",
   },
   {
     id: "briefje",
-    titel: "Het geheime briefje",
-    antwoord: "KAST",
+    titel: "Het versleutelde briefje",
+    antwoord: "ACHTER DE KAST", // spaties tellen niet mee, dus "achterdekast" is ook goed
     vereist: "laptop",
     hints: [
-      "Schuif elke letter drie plaatsen terug in het alfabet.",
-      "De N wordt een K.",
-      "Het is iets waar je spullen in opbergt.",
+      "De sleutel is 5: schuif elke letter 5 plaatsen terug in het alfabet.",
+      "F wordt A, H wordt C en M wordt H.",
+      "Het eerste woord is ACHTER.",
     ],
     bewijsstuk:
-      "In de kast staat een kluis met een cijferslot. Er plakt een briefje op: " +
-      "'Gebruik 2, 5 en 8 allemaal één keer. De 8 staat direct links van de 2. De 5 staat niet achteraan.'",
+      "Achter de kast staat een kluis met een cijferslot van drie cijfers. Er plakt een geel briefje op " +
+      "met codes die iemand eerder heeft geprobeerd, en wat het slot daarvan vond.",
   },
   {
     id: "kluis",
     titel: "De laatste kluis",
-    antwoord: "582",
+    antwoord: "394",
     vereist: "briefje",
     hints: [
-      "De 8 en de 2 staan naast elkaar: eerst de 8, dan de 2.",
-      "Er zijn maar twee codes mogelijk waarin '82' voorkomt.",
-      "De 5 mag niet achteraan staan.",
+      "Begin bij 186: geen van die cijfers zit in de code.",
+      "Uit 013, 906 en 039 volgt: de 9 en de 3 zitten erin, de 0 niet.",
+      "De 3 staat vooraan.",
     ],
     bewijsstuk:
       "De kluis gaat open. Daar ligt het prototype, met een briefje van de beheerder: " +
@@ -140,7 +140,8 @@ export const PUNTEN = {
 // Voorbeeld: index.html?voor=Lisa&van=Sam&bericht=Gefeliciteerd!
 export const MAX_LENGTE = { voor: 30, van: 30, bericht: 200 };
 
-const OPSLAG_SLEUTEL = "mysterybox-dossier-" + DOSSIER.nummer;
+// "-v2": nieuwe, moeilijkere puzzels, dus oude voortgang wordt niet meer gebruikt
+const OPSLAG_SLEUTEL = "mysterybox-dossier-" + DOSSIER.nummer + "-v2";
 
 // ===========================================================================
 // 2. HULPFUNCTIES (los te testen in tests.js)
