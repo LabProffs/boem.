@@ -11,21 +11,114 @@
 </head>
 <body>
   <header class="balk">
-    <div class="logo">Mystery <b>Box</b></div>
+    <button class="logo" data-actie="home">Mystery <b>Box</b></button>
     <div class="klok" aria-label="Speeltijd"><span data-timer>00:00</span></div>
   </header>
 
+  <div class="voorbeeldbalk" data-voorbeeld hidden>
+    <span>Je bekijkt een voorbeeld van een persoonlijke Mystery Box.</span>
+    <button class="knop stil klein" data-actie="stop-voorbeeld">Stop voorbeeld</button>
+  </div>
+
   <main>
-    <!-- ================= STARTSCHERM ================= -->
-    <section data-scherm="start">
+    <!-- ================= STARTSCHERM: ALLE DOSSIERS ================= -->
+    <section data-scherm="home">
+      <div class="held">
+        <div class="held-tekst">
+          <h1>Los het mysterie op</h1>
+          <p class="intro">Verzamel aanwijzingen, kraak geheime codes en open de laatste kluis. Elke Mystery Box is een online escape room van 10 tot 20 minuten.</p>
+          <button class="knop groot" data-actie="kies-dossier">Speel Dossier 001</button>
+        </div>
+        <svg class="doos" viewBox="0 0 260 230" aria-hidden="true">
+          <ellipse cx="130" cy="212" rx="110" ry="12" fill="#000" opacity=".35"/>
+          <path d="M30 80l100-40 100 40v110l-100 30-100-30z" fill="#8a6a4a"/>
+          <path d="M130 120v100l100-30V80z" fill="#6f5238"/>
+          <path d="M30 80l100 40 100-40-100-40z" fill="#a6825c"/>
+          <path d="M30 80l100 40v100L30 190z" fill="#8a6a4a"/>
+          <path d="M80 60l100 40v40l-20 6v-38L60 68z" fill="#e5484d"/>
+          <path d="M160 108v38l20-6v-40z" fill="#b8353a"/>
+          <path d="M30 80L8 52l100-38 22 26z" fill="#b8956c"/>
+          <path d="M230 80l22-28-100-38-22 26z" fill="#9c7a55"/>
+          <text x="80" y="178" fill="#f4efe3" font-family="Special Elite, monospace" font-size="34" transform="rotate(12 80 170)">?</text>
+        </svg>
+      </div>
+
+      <h2 class="sectiekop">Kies je dossier</h2>
+      <div class="dossierlijst">
+        <article class="dossierkaart">
+          <div class="stempel klein">Dossier 001</div>
+          <h3>Het verdwenen prototype</h3>
+          <p>Het winnende prototype is verdwenen uit het lab. Vind het voordat de wedstrijd begint.</p>
+          <p class="meta">3 puzzels · 10–20 minuten</p>
+          <button class="knop" data-actie="kies-dossier">Speel nu</button>
+        </article>
+        <article class="dossierkaart binnenkort">
+          <div class="stempel klein">Dossier 002</div>
+          <h3>Het verlaten hotel</h3>
+          <p>Kamer 13 is al jaren op slot. Waarom brandt daar vannacht licht?</p>
+          <p class="meta">Binnenkort</p>
+          <button class="knop stil" disabled>Binnenkort</button>
+        </article>
+        <article class="dossierkaart binnenkort">
+          <div class="stempel klein">Dossier 003</div>
+          <h3>Het verjaardagsgeheim</h3>
+          <p>Iemand heeft de verjaardagstaart verstopt. Volg de aanwijzingen.</p>
+          <p class="meta">Binnenkort</p>
+          <button class="knop stil" disabled>Binnenkort</button>
+        </article>
+      </div>
+
+      <div class="persoonlijk-band">
+        <div>
+          <h2>Persoonlijke Mystery Box</h2>
+          <p>Voor een verjaardag of feestje: de naam van de jarige in het verhaal en een geheime boodschap in de kluis. De klant krijgt één link om met vrienden te spelen.</p>
+        </div>
+        <button class="knop" data-actie="maker">Maak er een</button>
+      </div>
+    </section>
+
+    <!-- ================= MAKER: PERSOONLIJKE MYSTERY BOX ================= -->
+    <section data-scherm="maker" hidden>
+      <div class="puzzel maker">
+        <div class="kop">Persoonlijke Mystery Box</div>
+        <h2>Maak een link voor een klant</h2>
+        <p>Vul de gegevens in. De link verschijnt meteen hieronder.</p>
+        <form data-maker-form class="velden">
+          <label>Voor wie is het? <span class="zacht">(naam van de jarige)</span>
+            <input name="voor" class="invoer tekst" maxlength="30" autocomplete="off" placeholder="Bijvoorbeeld: Lisa">
+          </label>
+          <label>Van wie? <span class="zacht">(optioneel)</span>
+            <input name="van" class="invoer tekst" maxlength="30" autocomplete="off" placeholder="Bijvoorbeeld: Sam en Noor">
+          </label>
+          <label>Geheime boodschap in de kluis <span class="zacht">(max. 200 tekens)</span>
+            <textarea name="bericht" class="invoer tekst" maxlength="200" rows="3" placeholder="Bijvoorbeeld: Gefeliciteerd! Je cadeau ligt onder je bed."></textarea>
+          </label>
+        </form>
+        <label class="linklabel" for="link">Link voor de klant</label>
+        <div class="rij">
+          <input id="link" class="invoer tekst" data-maker-link readonly>
+          <button class="knop stil" data-actie="kopieer-link">Kopieer link</button>
+        </div>
+        <p class="feedback" data-maker-melding role="status"></p>
+        <div class="rij">
+          <button class="knop" data-actie="probeer-persoonlijk">Speel het voorbeeld</button>
+          <button class="knop stil" data-actie="home">← Terug</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTRO DOSSIER 001 ================= -->
+    <section data-scherm="start" hidden>
       <div class="dossier">
         <div class="stempel">Dossier 001</div>
+        <p class="voor-wie" data-persoonlijk hidden>Speciaal gemaakt voor <b data-p-voor></b><span data-p-van-regel> door <b data-p-van></b></span></p>
         <h1>Het verdwenen prototype</h1>
         <p class="verhaal">Het is 20:45 uur. Morgen vindt de grote uitvinderswedstrijd plaats, maar het winnende prototype is spoorloos verdwenen uit het laboratorium. De beveiligingscamera is uitgevallen, de computer is vergrendeld en er ligt een vreemd gecodeerd briefje op tafel.</p>
         <p class="verhaal">Jij bent ingeschakeld om het mysterie op te lossen. Kun je het prototype terugvinden voordat de wedstrijd begint?</p>
         <label for="naam">Naam van de detective</label>
         <input id="naam" class="invoer" data-spelernaam autocomplete="off" placeholder="Bijvoorbeeld: Sam" maxlength="30">
         <button class="knop" data-actie="start">Open het dossier</button>
+        <button class="knop stil terug-donker" data-actie="home" data-niet-persoonlijk>← Alle dossiers</button>
       </div>
     </section>
 
@@ -86,22 +179,26 @@
     <section data-scherm="laptop" hidden>
       <div class="puzzel">
         <div class="kop">Puzzel 1 van 3</div>
-        <h2>De beveiligingsbeelden</h2>
-        <p>De laptop is vergrendeld. In het systeemlogboek staan vier gebeurtenissen. Zet ze van vroeg naar laat en voer de cijfers in die volgorde in.</p>
+        <h2>Het beveiligingslogboek</h2>
+        <p>De laptop is vergrendeld. Het logboek van het beveiligingssysteem toont alles wat er vanavond in het gebouw gebeurde. Op een plakbriefje op het scherm staat: <em>"Toegangscode = de cijfers van het lab, van vroeg naar laat."</em></p>
         <div class="scherm-laptop">
           <div>&gt; beveiligingssysteem.log</div>
           <table>
-            <thead><tr><th>Tijdstip</th><th>Cijfer</th></tr></thead>
+            <thead><tr><th>Tijd</th><th>Ruimte</th><th>Gebeurtenis</th><th>Cijfer</th></tr></thead>
             <tbody>
-              <tr><td>20:24</td><td>7</td></tr>
-              <tr><td>20:13</td><td>4</td></tr>
-              <tr><td>20:38</td><td>2</td></tr>
-              <tr><td>20:19</td><td>9</td></tr>
+              <tr><td>20:31</td><td>GANG</td><td>Licht aan</td><td>3</td></tr>
+              <tr><td>20:24</td><td>LAB</td><td>Deur geopend</td><td>7</td></tr>
+              <tr><td>8:13 PM</td><td>LAB</td><td>Camera uitgevallen</td><td>4</td></tr>
+              <tr><td>20:05</td><td>KANTINE</td><td>Koffieautomaat</td><td>6</td></tr>
+              <tr><td>20:38</td><td>LAB</td><td>Kast verschoven</td><td>2</td></tr>
+              <tr><td>8:19 PM</td><td>LAB</td><td>Laptop vergrendeld</td><td>9</td></tr>
+              <tr><td>20:02</td><td>GANG</td><td>Deur gesloten</td><td>8</td></tr>
+              <tr><td>8:41 PM</td><td>LAB</td><td>Licht uit</td><td>5</td></tr>
             </tbody>
           </table>
         </div>
         <form data-puzzel-form="laptop" class="rij">
-          <input name="antwoord" class="invoer" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Toegangscode" aria-label="Toegangscode">
+          <input name="antwoord" class="invoer" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Toegangscode" aria-label="Toegangscode">
           <button class="knop" type="submit">Ontgrendel de laptop</button>
         </form>
         <p class="feedback" data-feedback role="status"></p>
@@ -118,17 +215,16 @@
     <section data-scherm="briefje" hidden>
       <div class="puzzel">
         <div class="kop">Puzzel 2 van 3</div>
-        <h2>Het geheime briefje</h2>
-        <p>Op het bureau ligt een gecodeerd briefje. Ontcijfer het woord om te weten waar de volgende aanwijzing ligt.</p>
+        <h2>Het versleutelde briefje</h2>
+        <p>Op het bureau ligt een versleuteld briefje. Elke letter is een aantal plaatsen vooruitgeschoven in het alfabet. Hoeveel? Dat vertelde de laptop je. Ontcijfer het hele bericht.</p>
         <div class="briefje">
-          <p class="code">NDVW</p>
-          <p><em>"Iedere letter is drie plaatsen vooruitgeschoven."</em></p>
+          <p class="code">FHMYJW IJ PFXY</p>
         </div>
         <div class="alfabet" aria-hidden="true">
           <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span>
         </div>
         <form data-puzzel-form="briefje" class="rij">
-          <input name="antwoord" class="invoer" maxlength="10" autocomplete="off" placeholder="Ontcijferd woord" aria-label="Ontcijferd woord">
+          <input name="antwoord" class="invoer" maxlength="30" autocomplete="off" placeholder="Ontcijferd bericht" aria-label="Ontcijferd bericht">
           <button class="knop" type="submit">Controleer</button>
         </form>
         <p class="feedback" data-feedback role="status"></p>
@@ -146,21 +242,25 @@
       <div class="puzzel">
         <div class="kop">Puzzel 3 van 3</div>
         <h2>De laatste kluis</h2>
-        <p>In de kast staat een kluis met een cijferslot van drie cijfers.</p>
+        <p>Achter de kast staat een kluis met een cijferslot. De code bestaat uit drie <strong>verschillende</strong> cijfers. Op het gele briefje staan eerdere pogingen, met wat het slot ervan vond.</p>
         <div class="kluis-paneel">
           <svg viewBox="0 0 110 110" aria-hidden="true">
             <circle cx="55" cy="55" r="50" fill="#1b2a30" stroke="#9fb5b9" stroke-width="4"/>
             <circle cx="55" cy="55" r="14" fill="#9fb5b9"/>
             <path d="M55 9v12M55 89v12M9 55h12M89 55h12" stroke="#9fb5b9" stroke-width="3"/>
           </svg>
-          <ul>
-            <li>De code bestaat uit de cijfers 2, 5 en 8, allemaal één keer gebruikt.</li>
-            <li>De 8 staat direct links van de 2.</li>
-            <li>De 5 staat niet op de laatste positie.</li>
-          </ul>
+          <table class="pogingen">
+            <tbody>
+              <tr><td class="poging">186</td><td>Geen enkel cijfer klopt.</td></tr>
+              <tr><td class="poging">013</td><td>Eén cijfer klopt, maar staat op de verkeerde plek.</td></tr>
+              <tr><td class="poging">906</td><td>Eén cijfer klopt, maar staat op de verkeerde plek.</td></tr>
+              <tr><td class="poging">039</td><td>Twee cijfers kloppen, maar staan allebei op de verkeerde plek.</td></tr>
+              <tr><td class="poging">824</td><td>Eén cijfer klopt en staat op de goede plek.</td></tr>
+            </tbody>
+          </table>
         </div>
         <form data-puzzel-form="kluis" class="rij">
-          <input name="antwoord" class="invoer" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Code" aria-label="Kluiscode">
+          <input name="antwoord" class="invoer" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="Code" aria-label="Kluiscode">
           <button class="knop" type="submit">Open de kluis</button>
         </form>
         <p class="feedback" data-feedback role="status"></p>
@@ -180,6 +280,10 @@
         <p>Dit detectivecertificaat wordt uitgereikt aan</p>
         <p class="naam" data-eind-naam>Detective</p>
         <p>voor het oplossen van <strong>Dossier 001 – Het verdwenen prototype</strong> op <span data-eind-datum></span>.</p>
+        <div class="geheim" data-p-bericht-blok hidden>
+          <div class="geheim-kop">Geheime boodschap<span data-p-van-regel> van <span data-p-van></span></span></div>
+          <p data-p-bericht></p>
+        </div>
         <div class="cijfers">
           <div><strong data-eind-tijd>00:00</strong><span>speeltijd</span></div>
           <div><strong data-eind-score>0</strong><span>punten (max. 1000)</span></div>
