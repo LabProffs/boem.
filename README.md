@@ -88,7 +88,7 @@ Hieronder staan de vier hoofdissues van ons project.
 Via deze Issues houden we de ontwikkeling en
 voortgang van Mystery Box bij.
 
-- [E) Bouw en eerste tests]([https://github.com/TEAM/REPO/issues/NUMMER-E](https://github.com/LabProffs/boem./issues/20#issue-6715653215))
+- [E) Bouw en eerste tests][https://github.com/TEAM/REPO/issues/NUMMER-E](https://github.com/LabProffs/boem./issues/20#issue-6715653215)
 
 ## Teamleden en rolverdeling
 
