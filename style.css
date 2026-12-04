@@ -41,7 +41,7 @@ p { margin: 0 0 14px; }
   padding: 14px max(5vw, 16px);
   border-bottom: 1px solid var(--rand);
 }
-.logo { font-family: "Special Elite", monospace; font-size: 20px; }
+.logo { font-family: "Special Elite", monospace; font-size: 20px; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 6px 0; min-height: 44px; }
 .logo b { color: var(--stempel); font-weight: 400; }
 .klok {
   font-variant-numeric: tabular-nums; font-size: 18px;
@@ -53,7 +53,7 @@ main { max-width: 960px; margin: 0 auto; padding: clamp(20px, 4vw, 48px) 16px 64
 [hidden] { display: none !important; }
 
 /* ---------- knoppen en invoer ---------- */
-button, input { font: inherit; }
+button, input, textarea { font: inherit; }
 .knop {
   min-height: 48px; padding: 0 22px; border-radius: 10px; border: 0; cursor: pointer;
   background: var(--stempel); color: #fff; font-weight: 600;
@@ -146,7 +146,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid #ffd37a; outline-
   background: #050c0f; border: 10px solid #26363c; border-radius: 14px;
   padding: 20px; margin: 18px 0; font-family: "Courier New", monospace; color: #8ff0b5;
 }
-.scherm-laptop table { border-collapse: collapse; width: 100%; max-width: 360px; margin: 10px 0; }
+.scherm-laptop { overflow-x: auto; }
+.scherm-laptop table { border-collapse: collapse; width: 100%; margin: 10px 0; white-space: nowrap; }
 .scherm-laptop th, .scherm-laptop td { text-align: left; padding: 6px 12px; border-bottom: 1px solid #16352a; }
 .scherm-laptop td:last-child, .scherm-laptop th:last-child { text-align: right; }
 .briefje {
@@ -154,7 +155,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #ffd37a; outline-
   padding: 26px 28px; transform: rotate(1.2deg); box-shadow: 0 16px 34px rgba(0,0,0,.4);
   text-align: center;
 }
-.briefje .code { font-family: "Special Elite", monospace; font-size: clamp(44px, 10vw, 64px); letter-spacing: .25em; margin: 0; }
+.briefje .code { font-family: "Special Elite", monospace; font-size: clamp(26px, 6vw, 44px); letter-spacing: .15em; line-height: 1.3; margin: 0; }
 .alfabet {
   display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 4px 0 18px;
   font-family: "Courier New", monospace; font-size: 14px; color: var(--zacht);
@@ -165,7 +166,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid #ffd37a; outline-
   background: #22343b; border-radius: 14px; padding: 20px; margin: 18px 0;
 }
 .kluis-paneel svg { width: 110px; height: 110px; }
-.kluis-paneel ul { margin: 0; padding-left: 20px; }
+.pogingen { border-collapse: collapse; width: 100%; background: #fff3a8; color: var(--papierink); border-radius: 6px; transform: rotate(-.6deg); box-shadow: 0 8px 18px rgba(0,0,0,.3); }
+.pogingen td { padding: 8px 12px; border-bottom: 1px dashed #d9c96a; vertical-align: middle; }
+.pogingen tr:last-child td { border-bottom: 0; }
+.pogingen .poging { font-family: "Special Elite", monospace; font-size: 24px; letter-spacing: .2em; white-space: nowrap; }
 .feedback { min-height: 26px; margin: 12px 0 0; font-weight: 600; }
 .feedback.goed { color: var(--goed); }
 .feedback.fout { color: #ff8a8d; }
@@ -194,9 +198,71 @@ button:focus-visible, input:focus-visible { outline: 3px solid #ffd37a; outline-
 .cijfers span { font-size: 14px; color: #6b6058; }
 .certificaat .knop { margin-top: 8px; }
 
+/* ---------- startscherm met alle dossiers ---------- */
+.held {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center;
+  margin-bottom: 40px;
+}
+.held .intro { font-size: 18px; color: var(--zacht); max-width: 46ch; }
+.doos { width: 100%; max-width: 320px; justify-self: center; animation: zweef 4s ease-in-out infinite; }
+.knop.groot { min-height: 56px; font-size: 18px; padding: 0 28px; margin-top: 8px; }
+.knop.klein { min-height: 40px; padding: 0 14px; }
+.knop:disabled { opacity: .5; cursor: not-allowed; filter: none; }
+.sectiekop { margin-bottom: 18px; }
+.dossierlijst { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.dossierkaart {
+  display: flex; flex-direction: column; background: var(--papier); color: var(--papierink);
+  border-radius: 6px 14px 6px 6px; padding: 22px; box-shadow: 0 14px 30px rgba(0,0,0,.35);
+}
+.dossierkaart h3 { font-family: "Special Elite", monospace; font-weight: 400; font-size: 22px; line-height: 1.15; margin: 0 0 8px; }
+.dossierkaart .meta { color: #6b6058; font-size: 14px; margin-top: auto; }
+.dossierkaart .knop { width: 100%; }
+.dossierkaart .knop.stil { color: var(--papierink); border-color: #cfc4ad; }
+.dossierkaart.binnenkort { opacity: .7; transform: rotate(.6deg); }
+.stempel.klein { font-size: 14px; padding: 1px 8px; border-width: 2px; margin-bottom: 12px; align-self: flex-start; }
+.persoonlijk-band {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+  margin-top: 36px; padding: clamp(20px, 4vw, 32px); border-radius: 18px;
+  background: var(--paneel); border: 1px dashed var(--stempel);
+}
+.persoonlijk-band > div { flex: 1 1 360px; }
+.persoonlijk-band p { color: var(--zacht); margin: 0; }
+
+/* ---------- maker ---------- */
+.velden { display: grid; gap: 16px; margin: 18px 0; }
+.velden label, .linklabel { display: block; font-weight: 600; }
+.velden label .invoer { margin-top: 6px; }
+.linklabel { margin-bottom: 6px; }
+.zacht { color: var(--zacht); font-weight: 400; }
+.invoer.tekst { font-size: 16px; letter-spacing: normal; }
+textarea.invoer { padding: 12px 14px; resize: vertical; min-height: 90px; }
+.maker .rij + .rij { margin-top: 10px; }
+.voorbeeldbalk {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px;
+  background: var(--stempel); color: #fff; padding: 8px 16px; text-align: center;
+}
+.voorbeeldbalk .knop.stil { color: #fff; border-color: rgba(255,255,255,.6); }
+
+/* ---------- persoonlijke teksten ---------- */
+.voor-wie { font-size: 17px; margin: -6px 0 14px; }
+.knop.stil.terug-donker { color: var(--papierink); border-color: #cfc4ad; width: 100%; margin-top: 10px; }
+.knop.stil.terug-donker:hover { background: #ebe4d3; }
+.geheim {
+  background: #fff; border: 2px dashed var(--stempel); border-radius: 10px;
+  padding: 16px 18px; margin: 18px 0 0;
+}
+.geheim-kop { font-family: "Special Elite", monospace; color: var(--stempel); margin-bottom: 6px; }
+.geheim p { font-size: 18px; margin: 0; overflow-wrap: anywhere; }
+
+@keyframes zweef { 50% { transform: translateY(-8px) rotate(-1deg); } }
 @keyframes verschijn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
+@media (max-width: 760px) {
+  .held { grid-template-columns: 1fr; }
+  .doos { max-width: 200px; grid-row: 1; }
+  .dossierlijst { grid-template-columns: 1fr; }
+}
 @media (max-width: 600px) {
   .object .naam { font-size: 14px; }
   .kluis-paneel { grid-template-columns: 1fr; justify-items: center; }
