@@ -88,7 +88,6 @@ Hieronder staan de vier hoofdissues van ons project.
 Via deze Issues houden we de ontwikkeling en
 voortgang van Mystery Box bij.
 
-- [C) Testplan](https://github.com/TEAM/REPO/issues/NUMMER-D)
 - [E) Bouw en eerste tests](https://github.com/TEAM/REPO/issues/NUMMER-E)
 
 ## Teamleden en rolverdeling
