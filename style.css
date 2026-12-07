@@ -110,9 +110,14 @@ button:focus-visible, input:focus-visible { outline: 3px solid #ffd37a; outline-
   box-shadow: 0 18px 50px 10px rgba(255, 228, 160, .18);
 }
 .bureau {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 24px);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 2vw, 24px);
   align-items: end; position: relative;
 }
+.muur-rij {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 3vw, 48px);
+  align-items: end; max-width: 720px; margin: 0 auto clamp(12px, 3vw, 28px);
+}
+.muur-rij .object svg { max-width: 150px; }
 .bureau::after {
   content: ""; position: absolute; left: -4%; right: -4%; bottom: 74px; height: 22px;
   background: linear-gradient(#5b4130, #3e2c20); border-radius: 6px;
@@ -127,12 +132,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid #ffd37a; outline-
 .object:hover { transform: translateY(-4px); background: rgba(255,255,255,.04); }
 .object .naam { font-weight: 600; }
 .object .status { font-size: 13px; color: var(--zacht); min-height: 20px; }
-.object .status::before { content: "Bekijk"; }
 .object.vergrendeld { cursor: not-allowed; }
 .object.vergrendeld svg { opacity: .35; filter: grayscale(1); }
-.object.vergrendeld .status::before { content: "Op slot"; }
 .object.opgelost .status { color: var(--goed); }
-.object.opgelost .status::before { content: "Opgelost ✓"; }
 .melding { min-height: 26px; text-align: center; color: #ffd37a; margin: 16px 0 0; }
 .uitleg { text-align: center; color: var(--zacht); margin: 18px 0 0; }
 
@@ -254,16 +256,93 @@ textarea.invoer { padding: 12px 14px; resize: vertical; min-height: 90px; }
 .geheim-kop { font-family: "Special Elite", monospace; color: var(--stempel); margin-bottom: 6px; }
 .geheim p { font-size: 18px; margin: 0; overflow-wrap: anywhere; }
 
+/* ---------- spelbalk: inventaris + notitieboek ---------- */
+.spelbalk {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  max-width: 960px; margin: 16px auto 0; padding: 10px 16px;
+  background: var(--paneel); border: 1px solid var(--rand); border-radius: 14px;
+  width: calc(100% - 32px);
+}
+.inventaris { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 300px; }
+.inventaris .label { color: var(--zacht); font-size: 14px; }
+.inventaris .items { display: flex; flex-wrap: wrap; gap: 8px; }
+.inventaris .leeg { color: var(--zacht); font-size: 14px; font-style: italic; }
+.voorwerp {
+  min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  background: var(--papier); color: var(--papierink); border: 0; font-weight: 600; font-size: 14px;
+}
+.voorwerp:hover { filter: brightness(.95); }
+.voorwerp-info { flex: 1 1 100%; margin: 0; color: #ffd37a; min-height: 0; }
+.voorwerp-info:empty { display: none; }
+.gebruik { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--rand); }
+.gebruik::before { content: "Uit je inventaris:"; flex: 1 1 100%; color: var(--zacht); font-size: 14px; }
+.gebruik-melding { color: #ffd37a; margin: 10px 0 0; min-height: 0; }
+.gebruik-melding:empty { display: none; }
+
+/* ---------- prullenbak ---------- */
+.vondsten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 18px 0; }
+.vondst { background: var(--papier); color: var(--papierink); padding: 18px; border-radius: 4px; box-shadow: 0 10px 22px rgba(0,0,0,.35); }
+.vondst-label { font-size: 13px; color: #6b6058; margin-bottom: 6px; }
+.briefje-klein { transform: rotate(-2deg); }
+.code-klein { font-family: "Special Elite", monospace; font-size: clamp(20px, 4vw, 28px); letter-spacing: .12em; margin: 0; }
+.kaartje { background: #fff3a8; transform: rotate(1.5deg); font-family: "Courier New", monospace; }
+.kaartje p { margin: 0; }
+
+/* ---------- whiteboard ---------- */
+.bord {
+  display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center;
+  background: #e9eef0; color: #3b6ea8; border: 8px solid #8a9aa0; border-radius: 6px;
+  padding: 24px; margin: 18px 0; font-family: "Special Elite", monospace; font-size: clamp(18px, 3vw, 24px);
+}
+.bord .rood { color: var(--stempel); }
+.bord.uv { background: #1d1033; border-color: #4b3a6b; box-shadow: inset 0 0 60px rgba(170, 110, 255, .35); }
+.bord.uv .pogingen { background: transparent; color: #d9c2ff; box-shadow: none; transform: none; }
+.bord.uv .pogingen td { border-bottom-color: rgba(217, 194, 255, .25); font-family: "Inter", system-ui, sans-serif; font-size: 15px; }
+.bord.uv .pogingen .poging { color: #f0e6ff; text-shadow: 0 0 10px #b98aff; font-family: "Special Elite", monospace; font-size: 24px; }
+
+/* ---------- prikbord: verdachten ---------- */
+.verdachten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 18px 0; }
+.verdachte {
+  display: flex; flex-direction: column; background: var(--papier); color: var(--papierink);
+  padding: 16px; border-radius: 6px; box-shadow: 0 10px 22px rgba(0,0,0,.35);
+}
+.verdachte svg { width: 72px; height: 72px; margin-bottom: 10px; }
+.verdachte h3 { font-family: "Special Elite", monospace; font-weight: 400; font-size: 22px; margin: 0; }
+.verdachte .rol { color: #6b6058; font-size: 14px; margin: 0 0 10px; }
+.verdachte p:not(.rol) { font-style: italic; flex: 1; }
+.verdachte .knop { width: 100%; }
+.ontknoping { font-size: 17px; }
+.ontknoping::before { content: "De ontknoping"; }
+
+/* ---------- notitieboek ---------- */
+.notitieboek {
+  max-width: 720px; margin: 0 auto; background: var(--papier); color: var(--papierink);
+  padding: clamp(24px, 5vw, 40px); border-radius: 6px 18px 18px 6px;
+  border-left: 14px solid #8a4f3a; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+}
+.notitieboek .zacht { color: #6b6058; }
+.notities { padding-left: 22px; margin: 18px 0 24px; }
+.notities li { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed #cfc4ad; }
+.notities strong { font-family: "Special Elite", monospace; font-weight: 400; font-size: 18px; color: var(--stempel); }
+.notities p { margin: 4px 0 0; }
+
 @keyframes zweef { 50% { transform: translateY(-8px) rotate(-1deg); } }
 @keyframes verschijn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 @media (max-width: 760px) {
   .held { grid-template-columns: 1fr; }
+  .verdachten { grid-template-columns: 1fr; }
+  .verdachte { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; }
+  .verdachte svg { grid-row: span 3; }
+  .verdachte p:not(.rol), .verdachte .knop { grid-column: 1 / -1; }
   .doos { max-width: 200px; grid-row: 1; }
   .dossierlijst { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .object .naam { font-size: 14px; }
+  .object .naam { font-size: 13px; }
+  .object .status { font-size: 12px; }
+  .object { padding: 6px 2px 10px; gap: 6px; }
+  .vondsten { grid-template-columns: 1fr; }
   .kluis-paneel { grid-template-columns: 1fr; justify-items: center; }
 }
