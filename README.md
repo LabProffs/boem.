@@ -23,44 +23,6 @@ vaardigheden kunnen gebruiken. Daarnaast onderzoeken
 we hoe we geld kunnen verdienen door bijvoorbeeld
 gepersonaliseerde Mystery Box-spellen aan te bieden.
 
-## Zo gebruik je het
-
-### 1. Repository downloaden
-Om Mystery Box te gebruiken, moet je eerst
-de bestanden downloaden van GitHub.
-
-1. Open de GitHub-repository van Mystery Box.
-2. Klik op de groene knop **Code**.
-3. Selecteer **Download ZIP**.
-4. Pak het gedownloade ZIP-bestand uit op je computer.
-
-### 2. Project openen in VS Code
-1. Open Visual Studio Code (VS Code).
-2. Klik op **File > Open Folder**.
-3. Selecteer de uitgepakte map van Mystery Box.
-4. De projectbestanden verschijnen nu in VS Code.
-
-### 3. Website starten
-1. Open het bestand `index.html` in VS Code.
-2. Installeer eventueel de extensie **Live Server**
-   als je deze nog niet hebt.
-3. Klik met de rechtermuisknop op `index.html`.
-4. Kies **Open with Live Server**.
-5. De website wordt automatisch geopend in je browser.
-
-### 4. Mystery Box spelen
-1. Open de website en bekijk de beschikbare mysteries.
-2. Kies een Mystery Box die je wilt spelen.
-3. Lees het verhaal en ontdek wat je moet oplossen.
-4. Onderzoek de omgeving en verzamel aanwijzingen.
-5. Los puzzels op en kraak geheime codes.
-6. Gebruik de gevonden informatie om verder te komen.
-7. Los het laatste raadsel op om het mysterie te ontrafelen!
-
-Mystery Box kan individueel of samen met vrienden
-worden gespeeld. Het doel is om met logisch nadenken
-en het oplossen van puzzels het mysterie te ontrafelen.
-
 ## Klantwens
 
 Onze mogelijke klanten zijn mensen die op zoek zijn
@@ -81,6 +43,66 @@ kunnen worden aangepast aan de wensen van de klant.
 Het is belangrijk dat het spel eenvoudig te openen
 is, goed werkt en een leuke uitdaging biedt voor
 de spelers.
+
+## Gebruiksaanwijzing
+
+### 1. Het spel openen
+ 
+1. Klik op deze link: **https://GEBRUIKERSNAAM.github.io/REPOSITORY/**
+   (Heb je een **persoonlijke link** gekregen, bijvoorbeeld voor een verjaardag? Gebruik dan precies die link.)
+2. Het spel opent in je browser. Het werkt het beste in Chrome, Edge, Firefox of Safari.
+3. Klik op **Speel Dossier 001**.
+   Bij een persoonlijke link sla je deze stap over: je ziet meteen "Speciaal gemaakt voor …" met jouw naam.
+4. Lees het verhaal, vul je naam in en klik op **Open het dossier**. De klok begint te lopen.
+> Tip: speel je met vrienden? Zet het scherm groot of sluit je laptop aan op een tv, zodat iedereen mee kan kijken.
+ 
+---
+ 
+### 2. Zo speel je
+ 
+#### De kamer
+Je staat in een laboratorium met verschillende voorwerpen: aan de muur en op het bureau. **Klik op een voorwerp** om het te onderzoeken. Onder elk voorwerp zie je hoe het ervoor staat:
+ 
+| Onder het voorwerp staat | Betekenis |
+| --- | --- |
+| Bekijk | Je kunt het onderzoeken |
+| Op slot | Je hebt eerst meer bewijs nodig |
+| Opgelost ✓ / Doorzocht ✓ / Onthuld ✓ | Hier ben je klaar |
+ 
+Niet elk voorwerp is belangrijk. Sommige dingen zijn gewoon … dingen.
+ 
+#### Inventaris
+Wat je vindt, komt bovenaan in je **inventaris**. Klik op een voorwerp in je inventaris om het nog eens te bekijken. Denk je dat een voorwerp ergens bij hoort? Open dan dat andere voorwerp in de kamer en kies onderaan **Gebruik …**. Er gebeurt niets als het niet past, dat kost je geen punten.
+ 
+#### Notitieboek
+Alle aanwijzingen en bewijsstukken worden automatisch bewaard in je **notitieboek** (knop rechtsboven). Lees het goed: informatie die je op de ene plek vindt, heb je vaak op een andere plek nodig.
+ 
+#### Codes invullen
+Bij een slot vul je een code in en klik je op de knop ernaast. Hoofdletters, kleine letters en spaties maken niet uit.
+ 
+#### Hints
+Kom je er niet uit? Klik op **Hint**. Elke puzzel heeft drie hints die steeds meer verklappen. Een hint kost wel 40 punten.
+ 
+#### Het einde
+Als je genoeg bewijs hebt, ga je naar het **prikbord** en wijs je aan wie het gedaan heeft. Kies je de juiste persoon, dan krijg je de ontknoping en een **detectivecertificaat** met je naam, tijd en score. Heb je een persoonlijke Mystery Box, dan staat daar ook een **geheime boodschap** voor jou.
+ 
+---
+ 
+### 3. Punten
+ 
+Je kunt maximaal **1000 punten** halen.
+ 
+| Wat | Punten |
+| --- | --- |
+| Elke opgeloste puzzel | +180 |
+| Snel klaar (binnen 10 minuten) | tot +280 tijdbonus |
+| Fout antwoord bij een slot | −20 |
+| Hint gebruiken | −40 |
+| Verkeerde persoon beschuldigen | −100 |
+ 
+De tijdbonus wordt kleiner hoe langer je erover doet, en is na 30 minuten op.
+ 
+---
 
 ## Hoofdissues
 
