@@ -4,71 +4,63 @@
  *
  * Verantwoordelijke: Product
  *
- * Dit bestand bevat ALLE spellogica:
- *   1. Spelgegevens      – de drie puzzels, antwoorden, hints en bewijsstukken
- *   2. Hulpfuncties      – antwoorden controleren, Caesar-code ontcijferen, tijd en score
- *   3. Het spel          – voortgang, puzzels ontgrendelen, pogingen, hints, opslaan
- *   4. Koppeling met HTML – knoppen en formulieren in index.html laten werken
+ * Opbouw van dit bestand:
+ *   1. Spelgegevens       – voorwerpen in de kamer, puzzels, inventaris, bewijs, verdachten
+ *   2. Hulpfuncties       – antwoorden controleren, Caesar-code, tijd, score, persoonlijke links
+ *   3. Het spel           – voortgang, inventaris, notitieboek, voorwerpen gebruiken
+ *   4. Koppeling met HTML – knoppen, formulieren en schermen in index.html laten werken
  *
- * Laden in index.html (let op type="module"):
- *   <script type="module" src="app.js"></script>
+ * HOE DE PUZZELS SAMENHANGEN
+ *
+ *   Laptop (logboek, 49725) ─► e-mail met de sleutel: "schuif 5 terug" ──┐
+ *   Prullenbak (doorzoeken) ─► versleuteld briefje in je inventaris ─────┴─► Bureaula (VOLT)
+ *   Bureaula ─► UV-lamp in je inventaris
+ *   UV-lamp gebruiken op het whiteboard ─► kraakpogingen voor de kluis
+ *   Kluis (394) ─► foto van het prototype, ondertekend "B.B."
+ *   Alle bewijs in het notitieboek ─► Prikbord: wie heeft het prototype weggehaald?
+ *
+ * De laptop, de prullenbak, de bureaula, het whiteboard en de kluis zijn vanaf het begin
+ * te bekijken: de speler moet zelf uitzoeken welke informatie waar hoort.
+ * Alleen de beschuldiging op het prikbord kan pas als de kluis open is.
  *
  * ---------------------------------------------------------------------------
  * AFSPRAKEN MET MARKETING (index.html)
  * app.js zoekt elementen via data-attributen, dus id's en classes zijn vrij te kiezen.
  *
  *   Schermen (alleen het actieve scherm is zichtbaar):
- *     <section data-scherm="home">    startscherm met alle dossiers
- *     <section data-scherm="maker">   persoonlijke Mystery Box maken (link voor een klant)
- *     <section data-scherm="start">   intro van Dossier 001
- *     <section data-scherm="kamer">   de interactieve kamer
- *     <section data-scherm="laptop">  puzzel 1
- *     <section data-scherm="briefje"> puzzel 2
- *     <section data-scherm="kluis">   puzzel 3
- *     <section data-scherm="einde">   eindscherm / certificaat
- *
- *   Navigatie:
- *     <button data-actie="home">           naar het startscherm
- *     <button data-actie="kies-dossier">   Dossier 001 spelen (of verder waar je was)
- *     <button data-actie="maker">          naar de maker van persoonlijke Mystery Boxen
- *
- *   Maker (persoonlijke Mystery Box):
- *     <form data-maker-form> met <input name="voor">, <input name="van">, <textarea name="bericht">
- *     <input data-maker-link readonly>              hier verschijnt de link
- *     <button data-actie="kopieer-link">, <button data-actie="probeer-persoonlijk">
- *     <p data-maker-melding></p>
- *     <div data-voorbeeld hidden> ... <button data-actie="stop-voorbeeld"> </div>
- *
- *   Persoonlijke teksten (worden automatisch gevuld of verborgen):
- *     data-persoonlijk       alleen zichtbaar bij een persoonlijke box
- *     data-niet-persoonlijk  alleen zichtbaar bij een gewone box
- *     data-p-voor, data-p-van, data-p-bericht        tekst uit de link
- *     data-p-van-regel, data-p-bericht-blok          verborgen als dat veld leeg is
- *
- *   Intro van het dossier:
- *     <input data-spelernaam>                       (optioneel) naam van de speler
- *     <button data-actie="start">Open het dossier</button>
+ *     data-scherm="home"         startscherm met alle dossiers
+ *     data-scherm="maker"        persoonlijke Mystery Box maken
+ *     data-scherm="start"        intro van Dossier 001
+ *     data-scherm="kamer"        de kamer met alle voorwerpen
+ *     data-scherm="<object-id>"  één scherm per voorwerp: laptop, prullenbak, la, whiteboard, kluis, prikbord
+ *     data-scherm="notitieboek"  al het verzamelde bewijs
+ *     data-scherm="einde"        certificaat
  *
  *   Kamer:
- *     <button data-open="laptop">, <button data-open="briefje">, <button data-open="kluis">
- *       → krijgen automatisch de class "vergrendeld" of "opgelost" (handig voor CSS)
- *     <p data-kamer-melding></p>                    melding als iets nog op slot zit
- *     <span data-timer>00:00</span>                 (mag op elk scherm staan)
+ *     <button data-open="laptop"> ... <span data-status></span></button>   één knop per voorwerp
+ *       → krijgt de class "vergrendeld" of "opgelost"; data-status wordt gevuld met tekst
+ *     <p data-kamer-melding>
  *
- *   In elk puzzelscherm:
- *     <form data-puzzel-form="laptop">
- *       <input name="antwoord">
- *       <button type="submit">Controleer</button>
- *     </form>
- *     <p data-feedback></p>                         goed/fout-melding (class "goed" of "fout")
- *     <button data-hint="laptop">Hint</button>
- *     <p data-hint-tekst></p>
- *     <div data-bewijsstuk hidden></div>            verschijnt na het oplossen
- *     <button data-actie="terug">Terug naar de kamer</button>
+ *   Spelbalk (inventaris + notitieboek, zichtbaar tijdens het spelen):
+ *     <div data-spelbalk>, <div data-inventaris>, <p data-voorwerp-info>
+ *     <button data-actie="notitieboek"> met <span data-notitie-aantal>
+ *     <ol data-notitieboek-lijst>                    in het notitieboekscherm
  *
- *   Eindscherm:
- *     <span data-eind-naam>, <span data-eind-tijd>, <span data-eind-score>, <span data-eind-datum>
- *     <button data-actie="opnieuw">Opnieuw spelen</button>
+ *   In een puzzelscherm:
+ *     <form data-puzzel-form="laptop"><input name="antwoord"><button type="submit"></form>
+ *     <p data-feedback>, <button data-hint="laptop">, <p data-hint-tekst>, <div data-bewijsstuk hidden>
+ *     <div data-gebruik-opties data-doel="laptop">   knoppen om een voorwerp hier te gebruiken
+ *     <p data-gebruik-melding>
+ *
+ *   Whiteboard: <div data-donker> (voor de UV-lamp) en <div data-licht hidden> (erna)
+ *   Prullenbak: <p data-vondst-melding>
+ *   Prikbord:   <button data-beschuldig="stagiair|beheerder|concurrent">
+ *
+ *   Navigatie: data-actie="home" | "kies-dossier" | "maker" | "start" | "terug" | "opnieuw" | "notitieboek"
+ *   Maker:     data-maker-form, data-maker-link, data-maker-melding, data-actie="kopieer-link" | "probeer-persoonlijk"
+ *   Persoonlijk: data-persoonlijk, data-niet-persoonlijk, data-p-voor, data-p-van, data-p-bericht,
+ *                data-p-van-regel, data-p-bericht-blok, data-voorbeeld, data-actie="stop-voorbeeld"
+ *   Eindscherm: data-eind-naam, data-eind-tijd, data-eind-score, data-eind-datum
  * ---------------------------------------------------------------------------
  */
 
@@ -81,67 +73,177 @@ export const DOSSIER = {
   titel: "Het verdwenen prototype",
 };
 
+/** De drie verdachten op het prikbord. */
+export const VERDACHTEN = {
+  stagiair: { naam: "Bo Brouwer", rol: "Stagiair" },
+  beheerder: { naam: "Bas Bakker", rol: "Beheerder van het lab" },
+  concurrent: { naam: "Dr. Vera Vos", rol: "Uitvinder bij het concurrerende team" },
+};
+
+/** Voorwerpen die in de inventaris kunnen komen. */
+export const VOORWERPEN = {
+  briefje: {
+    naam: "Verfrommeld briefje",
+    beschrijving: "In hoofdletters staat er: HTIJ QFIJ NX ATQY",
+  },
+  uvlamp: {
+    naam: "UV-lamp",
+    beschrijving: "Een kleine lamp met paars licht. Daarmee zie je onzichtbare inkt.",
+  },
+};
+
+/** Alles wat in het notitieboek kan komen. */
+export const BEWIJS = {
+  opdracht: {
+    titel: "De opdracht",
+    tekst:
+      "Het prototype verdween vanavond uit het lab. Drie mensen hebben een sleutel: " +
+      "stagiair Bo Brouwer, beheerder Bas Bakker en Dr. Vera Vos van het concurrerende team.",
+  },
+  logboek: {
+    titel: "Beveiligingslogboek",
+    tekst: "Om 20:13 viel de camera in het lab uit. Om 20:38 werd er in het lab een kast verschoven.",
+  },
+  email: {
+    titel: "E-mail op de laptop",
+    tekst:
+      "Van Bas Bakker (beheerder), 20:12: 'Er lekt water bij de kast in het lab! Ik ga er nu heen " +
+      "en breng alles in veiligheid.' Onderaan staat: 'Briefjes versleutel ik zoals altijd: schuif " +
+      "elke letter terug met het laatste cijfer van de toegangscode.'",
+  },
+  treinkaartje: {
+    titel: "Treinkaartje uit de prullenbak",
+    tekst: "Op naam van B. Brouwer. Ingecheckt om 19:42 op station Science Park.",
+  },
+  visitekaartje: {
+    titel: "Visitekaartje uit de bureaula",
+    tekst:
+      "Dr. Vera Vos. Op de achterkant: 'Tot volgende week! Ik sta tot zondag op de beurs in Berlijn. – Vera'",
+  },
+  pogingen: {
+    titel: "Kraakpogingen op het whiteboard (UV-inkt)",
+    tekst:
+      "186: geen enkel cijfer klopt · 013: één cijfer klopt, maar op de verkeerde plek · " +
+      "906: één cijfer klopt, maar op de verkeerde plek · 039: twee cijfers kloppen, allebei op de " +
+      "verkeerde plek · 824: één cijfer klopt en staat op de goede plek",
+  },
+  foto: {
+    titel: "Foto uit de kluis",
+    tekst:
+      "Het prototype ligt op een plank in opslagruimte B. Op de achterkant: " +
+      "'In veiligheid gebracht vanwege de lekkage. – B.B.'",
+  },
+};
+
+/** Alle voorwerpen in de kamer en wat ze doen. */
+export const OBJECTEN = {
+  laptop: { naam: "Laptop", soort: "puzzel", puzzel: "laptop" },
+  prullenbak: {
+    naam: "Prullenbak",
+    soort: "zoeken",
+    vondst: { voorwerpen: ["briefje"], bewijs: ["treinkaartje"] },
+  },
+  la: { naam: "Bureaula", soort: "puzzel", puzzel: "la" },
+  whiteboard: {
+    naam: "Whiteboard",
+    soort: "gebruiken",
+    nodig: "uvlamp",
+    vondst: { bewijs: ["pogingen"] },
+    goedBericht:
+      "Onder het paarse licht verschijnt onzichtbare inkt: iemand heeft hier kraakpogingen voor de kluis opgeschreven!",
+  },
+  kluis: { naam: "Kluis", soort: "puzzel", puzzel: "kluis" },
+  prikbord: { naam: "Prikbord", soort: "puzzel", puzzel: "dader" },
+  plant: {
+    naam: "Plant",
+    soort: "decor",
+    tekst: "Gewoon een plant. Er zit niets in, onder of achter. Hij kan wel wat water gebruiken.",
+  },
+};
+
 export const PUZZELS = [
   {
     id: "laptop",
     titel: "Het beveiligingslogboek",
     antwoord: "49725",
-    vereist: null, // eerste puzzel, meteen beschikbaar
+    vereist: [],
     hints: [
       "Niet elke gebeurtenis vond plaats in het LAB.",
       "Let op de tijdnotatie: 8:13 PM is hetzelfde als 20:13.",
       "Je hebt vijf cijfers nodig. De code begint met 49.",
     ],
-    bewijsstuk:
-      "Toegang verleend! Op het bureaublad staat een notitie: 'Het briefje op tafel is versleuteld. " +
-      "De sleutel is het laatste cijfer van deze toegangscode.'",
+    beloning: { bewijs: ["logboek", "email"] },
+    bewijsstuk: "Toegang verleend! In de inbox staat een e-mail. " + BEWIJS.email.tekst,
   },
   {
-    id: "briefje",
-    titel: "Het versleutelde briefje",
-    antwoord: "ACHTER DE KAST", // spaties tellen niet mee, dus "achterdekast" is ook goed
-    vereist: "laptop",
+    id: "la",
+    titel: "De bureaula",
+    antwoord: "VOLT",
+    vereist: [],
     hints: [
-      "De sleutel is 5: schuif elke letter 5 plaatsen terug in het alfabet.",
-      "F wordt A, H wordt C en M wordt H.",
-      "Het eerste woord is ACHTER.",
+      "De code van de la staat versleuteld op het briefje uit de prullenbak.",
+      "De sleutel staat in de e-mail op de laptop: schuif elke letter 5 plaatsen terug.",
+      "Ontcijferd staat er: CODE LADE IS ....",
     ],
+    beloning: { voorwerpen: ["uvlamp"], bewijs: ["visitekaartje"] },
     bewijsstuk:
-      "Achter de kast staat een kluis met een cijferslot van drie cijfers. Er plakt een geel briefje op " +
-      "met codes die iemand eerder heeft geprobeerd, en wat het slot daarvan vond.",
+      "Klik! De la schuift open. Erin liggen een UV-lamp en een visitekaartje. " +
+      "De lamp zit nu in je inventaris, het kaartje in je notitieboek.",
   },
   {
     id: "kluis",
-    titel: "De laatste kluis",
+    titel: "De kluis",
     antwoord: "394",
-    vereist: "briefje",
+    vereist: [],
     hints: [
-      "Begin bij 186: geen van die cijfers zit in de code.",
+      "Sommige aanwijzingen zie je alleen met UV-licht. Kijk eens goed naar het whiteboard.",
       "Uit 013, 906 en 039 volgt: de 9 en de 3 zitten erin, de 0 niet.",
       "De 3 staat vooraan.",
     ],
+    beloning: { bewijs: ["foto"] },
+    bewijsstuk: "De kluis gaat open. Geen prototype, wel een foto. " + BEWIJS.foto.tekst,
+  },
+  {
+    id: "dader",
+    titel: "Wie heeft het prototype weggehaald?",
+    antwoord: "BEHEERDER",
+    vereist: ["kluis"],
+    slotBericht: "Je hebt nog niet genoeg bewijs. Open eerst de kluis.",
+    foutBerichten: {
+      STAGIAIR:
+        "Bo Brouwer checkte om 19:42 al in op het station, nog vóór de lekkage. Zij kan het niet zijn.",
+      CONCURRENT: "Vera Vos staat deze week op een beurs in Berlijn. Zij kan het niet zijn.",
+    },
+    hints: [
+      "Twee verdachten hebben de initialen B.B. Wie van hen was er vanavond niet?",
+      "Vergelijk de tijden in je notitieboek: wanneer vertrok de stagiair en wanneer begon de lekkage?",
+      "Wie wist er van de lekkage?",
+    ],
+    beloning: {},
     bewijsstuk:
-      "De kluis gaat open. Daar ligt het prototype, met een briefje van de beheerder: " +
-      "'Er was een lekkage in het lab. Ik heb het prototype hier veilig opgeborgen. Sorry voor de schrik!'",
+      "Juist! Om 20:12 ontdekte beheerder Bas Bakker een lekkage bij de kast. Door het water viel de " +
+      "camera uit. Bas schoof de kast opzij en bracht het prototype naar opslagruimte B, maar vergat " +
+      "in de haast iedereen te vertellen waar het lag. Het prototype is veilig: de wedstrijd gaat morgen gewoon door!",
   },
 ];
 
 // Puntentelling (maximaal 1000 punten)
 export const PUNTEN = {
-  perPuzzel: 250, // 3 puzzels = 750
+  perPuzzel: 180, // 4 puzzels = 720
   aftrekFouteGok: 20, // per fout antwoord
+  aftrekFouteBeschuldiging: 100, // per verkeerde verdachte
   aftrekHint: 40, // per gebruikte hint
-  maxTijdbonus: 250, // volle bonus als je snel bent
-  volleBonusTot: 5 * 60 * 1000, // binnen 5 minuten: volle bonus
-  geenBonusNa: 20 * 60 * 1000, // na 20 minuten: geen bonus meer
+  maxTijdbonus: 280,
+  volleBonusTot: 10 * 60 * 1000, // binnen 10 minuten: volle bonus
+  geenBonusNa: 30 * 60 * 1000, // na 30 minuten: geen bonus meer
 };
 
 // Persoonlijke Mystery Box: velden in de link en hun maximale lengte
 // Voorbeeld: index.html?voor=Lisa&van=Sam&bericht=Gefeliciteerd!
 export const MAX_LENGTE = { voor: 30, van: 30, bericht: 200 };
 
-// "-v2": nieuwe, moeilijkere puzzels, dus oude voortgang wordt niet meer gebruikt
-const OPSLAG_SLEUTEL = "mysterybox-dossier-" + DOSSIER.nummer + "-v2";
+// "-v3": nieuwe opbouw van het dossier, oude voortgang wordt niet meer gebruikt
+const OPSLAG_SLEUTEL = "mysterybox-dossier-" + DOSSIER.nummer + "-v3";
 
 // ===========================================================================
 // 2. HULPFUNCTIES (los te testen in tests.js)
@@ -152,7 +254,7 @@ export function zoekPuzzel(id) {
   return PUZZELS.find((p) => p.id === id);
 }
 
-/** Maakt invoer gelijk: hoofdletters, zonder spaties of streepjes. " 4 97-2 " → "4972" */
+/** Maakt invoer gelijk: hoofdletters, zonder spaties of streepjes. " 4 97-25 " → "49725" */
 export function normaliseer(invoer) {
   if (invoer === null || invoer === undefined) return "";
   return String(invoer).toUpperCase().replace(/[\s-]/g, "");
@@ -167,8 +269,7 @@ export function controleerAntwoord(id, invoer) {
 
 /**
  * Ontcijfert een Caesar-code door elke letter terug te schuiven.
- * ontcijferCaesar("NDVW", 3) → "KAST"
- * Handig als Marketing een 'decoder'-hulpmiddel in het spel wil zetten.
+ * ontcijferCaesar("HTIJ QFIJ NX ATQY", 5) → "CODE LADE IS VOLT"
  */
 export function ontcijferCaesar(tekst, verschuiving = 3) {
   return String(tekst)
@@ -189,9 +290,16 @@ export function formatTijd(ms) {
 }
 
 /** Berekent de score. Nooit lager dan 0. */
-export function berekenScore({ aantalOpgelost, fouteGokken, hints, speeltijdMs }) {
+export function berekenScore({
+  aantalOpgelost,
+  fouteGokken = 0,
+  fouteBeschuldigingen = 0,
+  hints = 0,
+  speeltijdMs = 0,
+}) {
   let score = aantalOpgelost * PUNTEN.perPuzzel;
   score -= fouteGokken * PUNTEN.aftrekFouteGok;
+  score -= fouteBeschuldigingen * PUNTEN.aftrekFouteBeschuldiging;
   score -= hints * PUNTEN.aftrekHint;
 
   // Tijdbonus alleen als het hele mysterie is opgelost
@@ -211,8 +319,7 @@ export function berekenScore({ aantalOpgelost, fouteGokken, hints, speeltijdMs }
 /**
  * Leest de persoonlijke gegevens uit het stukje na het vraagteken in de link.
  * leesPersonalisatie("?voor=Lisa&bericht=Hoera") → { voor: "Lisa", van: "", bericht: "Hoera" }
- * Geeft null als er geen naam én geen boodschap in staat (dan is het een gewone Mystery Box).
- * Te lange tekst wordt afgekapt.
+ * Geeft null als er geen naam én geen boodschap in staat. Te lange tekst wordt afgekapt.
  */
 export function leesPersonalisatie(zoektekst) {
   const params = new URLSearchParams(zoektekst || "");
@@ -223,10 +330,7 @@ export function leesPersonalisatie(zoektekst) {
   return gegevens.voor || gegevens.bericht ? gegevens : null;
 }
 
-/**
- * Maakt de link die je naar een klant stuurt.
- * maakPersoonlijkeLink("https://site.nl/index.html", { voor: "Lisa" }) → "https://site.nl/index.html?voor=Lisa"
- */
+/** Maakt de link die je naar een klant stuurt. */
 export function maakPersoonlijkeLink(basisUrl, gegevens) {
   const url = new URL(basisUrl);
   url.search = "";
@@ -250,6 +354,10 @@ function legeStaat(persoonlijk = null) {
     startTijd: null,
     eindTijd: null,
     opgelost: [], // ids van opgeloste puzzels
+    doorzocht: [], // ids van doorzochte voorwerpen (bijv. prullenbak)
+    onthuld: [], // ids van voorwerpen waarop iets is gebruikt (bijv. whiteboard)
+    inventaris: [], // ids uit VOORWERPEN
+    notitieboek: [], // ids uit BEWIJS, in de volgorde waarin ze gevonden zijn
     fouteGokken: perPuzzel(0),
     hintsGebruikt: perPuzzel(0),
   };
@@ -258,7 +366,7 @@ function legeStaat(persoonlijk = null) {
 /**
  * Maakt een nieuw spel.
  * opties.nu     – functie die de huidige tijd geeft (handig voor tests)
- * opties.opslag – bijvoorbeeld window.localStorage, zodat voortgang bewaard blijft bij verversen
+ * opties.opslag – bijvoorbeeld window.localStorage, zodat voortgang bewaard blijft
  */
 export function maakSpel(opties = {}) {
   const nu = opties.nu || (() => Date.now());
@@ -270,9 +378,7 @@ export function maakSpel(opties = {}) {
     try {
       const tekst = opslag.getItem(OPSLAG_SLEUTEL);
       if (!tekst) return null;
-      const geladen = JSON.parse(tekst);
-      if (!("persoonlijk" in geladen)) geladen.persoonlijk = null; // oude opslag
-      return geladen;
+      return { ...legeStaat(), ...JSON.parse(tekst) };
     } catch {
       return null;
     }
@@ -287,6 +393,24 @@ export function maakSpel(opties = {}) {
     }
   }
 
+  /** Voegt voorwerpen en bewijs toe. Geeft terug wat echt nieuw was. */
+  function geefBeloning(beloning = {}) {
+    const nieuw = { voorwerpen: [], bewijs: [] };
+    for (const id of beloning.voorwerpen || []) {
+      if (!staat.inventaris.includes(id)) {
+        staat.inventaris.push(id);
+        nieuw.voorwerpen.push(id);
+      }
+    }
+    for (const id of beloning.bewijs || []) {
+      if (!staat.notitieboek.includes(id)) {
+        staat.notitieboek.push(id);
+        nieuw.bewijs.push(id);
+      }
+    }
+    return nieuw;
+  }
+
   const spel = {
     start(naam = "") {
       const persoonlijk = staat.persoonlijk;
@@ -294,24 +418,8 @@ export function maakSpel(opties = {}) {
       staat.spelernaam =
         String(naam).trim() || (persoonlijk && persoonlijk.voor) || "Detective";
       staat.startTijd = nu();
+      geefBeloning({ bewijs: ["opdracht"] });
       bewaar();
-    },
-
-    /**
-     * Maakt van dit spel een persoonlijke Mystery Box (of weer een gewone met null).
-     * Als de gegevens veranderen, begint het spel opnieuw.
-     */
-    zetPersoonlijk(gegevens) {
-      const nieuw = gegevens || null;
-      if (JSON.stringify(nieuw) === JSON.stringify(staat.persoonlijk)) return false;
-      staat = legeStaat(nieuw);
-      bewaar();
-      return true;
-    },
-
-    /** De persoonlijke gegevens, of null bij een gewone Mystery Box. */
-    persoonlijk() {
-      return staat.persoonlijk ? { ...staat.persoonlijk } : null;
     },
 
     isGestart() {
@@ -322,11 +430,11 @@ export function maakSpel(opties = {}) {
       return staat.opgelost.includes(id);
     },
 
-    /** Een puzzel is beschikbaar als de vorige puzzel is opgelost. */
+    /** Een puzzel is beschikbaar als alle puzzels in 'vereist' zijn opgelost. */
     isBeschikbaar(id) {
       const puzzel = zoekPuzzel(id);
       if (!puzzel) return false;
-      return puzzel.vereist === null || spel.isOpgelost(puzzel.vereist);
+      return puzzel.vereist.every((v) => spel.isOpgelost(v));
     },
 
     isKlaar() {
@@ -335,7 +443,7 @@ export function maakSpel(opties = {}) {
 
     /**
      * Probeert een antwoord. Geeft een object terug:
-     *   { status, bericht, bewijsstuk?, klaar? }
+     *   { status, bericht, bewijsstuk?, nieuw?, klaar? }
      * status is: "goed", "fout", "leeg", "vergrendeld", "al-opgelost" of "onbekend"
      */
     probeer(id, invoer) {
@@ -349,8 +457,11 @@ export function maakSpel(opties = {}) {
         return { status: "al-opgelost", bericht: "Deze puzzel heb je al opgelost.", bewijsstuk: puzzel.bewijsstuk };
       }
       if (!spel.isBeschikbaar(id)) {
-        const vorige = zoekPuzzel(puzzel.vereist);
-        return { status: "vergrendeld", bericht: `Los eerst "${vorige.titel}" op.` };
+        const vorige = zoekPuzzel(puzzel.vereist.find((v) => !spel.isOpgelost(v)));
+        return {
+          status: "vergrendeld",
+          bericht: puzzel.slotBericht || `Los eerst "${vorige.titel}" op.`,
+        };
       }
       if (normaliseer(invoer) === "") {
         return { status: "leeg", bericht: "Vul eerst een antwoord in." };
@@ -358,22 +469,95 @@ export function maakSpel(opties = {}) {
 
       if (controleerAntwoord(id, invoer)) {
         staat.opgelost.push(id);
+        const nieuw = geefBeloning(puzzel.beloning);
         if (spel.isKlaar()) staat.eindTijd = nu();
         bewaar();
         return {
           status: "goed",
-          bericht: "Goed zo! Je hebt een nieuw bewijsstuk gevonden.",
+          bericht: "Goed zo!",
           bewijsstuk: puzzel.bewijsstuk,
+          nieuw,
           klaar: spel.isKlaar(),
         };
       }
 
       staat.fouteGokken[id] += 1;
       bewaar();
+      const eigenBericht = puzzel.foutBerichten && puzzel.foutBerichten[normaliseer(invoer)];
       return {
         status: "fout",
-        bericht: `Helaas, dat klopt niet. (poging ${staat.fouteGokken[id]})`,
+        bericht: eigenBericht || `Helaas, dat klopt niet. (poging ${staat.fouteGokken[id]})`,
       };
+    },
+
+    /** Doorzoekt een voorwerp (zoals de prullenbak). Alleen de eerste keer vind je iets. */
+    doorzoek(objectId) {
+      const object = OBJECTEN[objectId];
+      if (!object || object.soort !== "zoeken") return { status: "onbekend", nieuw: null };
+      if (!spel.isGestart()) spel.start();
+      if (staat.doorzocht.includes(objectId)) return { status: "al-doorzocht", nieuw: null };
+      staat.doorzocht.push(objectId);
+      const nieuw = geefBeloning(object.vondst);
+      bewaar();
+      return { status: "gevonden", nieuw };
+    },
+
+    isDoorzocht(objectId) {
+      return staat.doorzocht.includes(objectId);
+    },
+
+    isOnthuld(objectId) {
+      return staat.onthuld.includes(objectId);
+    },
+
+    heeftVoorwerp(voorwerpId) {
+      return staat.inventaris.includes(voorwerpId);
+    },
+
+    /**
+     * Gebruikt een voorwerp uit de inventaris op een voorwerp in de kamer.
+     * status: "goed", "al-gedaan", "fout" of "geen-voorwerp". Een fout telt niet als foute gok.
+     */
+    gebruikVoorwerp(voorwerpId, objectId) {
+      if (!spel.heeftVoorwerp(voorwerpId)) {
+        return { status: "geen-voorwerp", bericht: "Dat voorwerp heb je niet." };
+      }
+      const object = OBJECTEN[objectId];
+      const voorwerp = VOORWERPEN[voorwerpId];
+      if (object && object.soort === "gebruiken" && object.nodig === voorwerpId) {
+        if (spel.isOnthuld(objectId)) {
+          return { status: "al-gedaan", bericht: "Dat heb je hier al gedaan." };
+        }
+        staat.onthuld.push(objectId);
+        const nieuw = geefBeloning(object.vondst);
+        bewaar();
+        return { status: "goed", bericht: object.goedBericht, nieuw };
+      }
+      return {
+        status: "fout",
+        bericht: `Je probeert de ${voorwerp.naam.toLowerCase()} bij de ${(object ? object.naam : "?").toLowerCase()}, maar er gebeurt niets.`,
+      };
+    },
+
+    /** De inventaris als lijst met { id, naam, beschrijving }. */
+    inventaris() {
+      return staat.inventaris.map((id) => ({ id, ...VOORWERPEN[id] }));
+    },
+
+    /** Het notitieboek als lijst met { id, titel, tekst }. */
+    notitieboek() {
+      return staat.notitieboek.map((id) => ({ id, ...BEWIJS[id] }));
+    },
+
+    /** Status van een voorwerp in de kamer: "open", "vergrendeld", "opgelost", "doorzocht", "onthuld" of "decor". */
+    status(objectId) {
+      const object = OBJECTEN[objectId];
+      if (!object) return "onbekend";
+      if (object.soort === "decor") return "decor";
+      if (object.soort === "zoeken") return spel.isDoorzocht(objectId) ? "doorzocht" : "open";
+      if (object.soort === "gebruiken") return spel.isOnthuld(objectId) ? "onthuld" : "open";
+      if (spel.isOpgelost(object.puzzel)) return "opgelost";
+      return spel.isBeschikbaar(object.puzzel) ? "open" : "vergrendeld";
     },
 
     /** Geeft de volgende hint, of null als er geen hints meer zijn. */
@@ -384,11 +568,7 @@ export function maakSpel(opties = {}) {
       if (gebruikt >= puzzel.hints.length) return null;
       staat.hintsGebruikt[id] += 1;
       bewaar();
-      return {
-        tekst: puzzel.hints[gebruikt],
-        nummer: gebruikt + 1,
-        totaal: puzzel.hints.length,
-      };
+      return { tekst: puzzel.hints[gebruikt], nummer: gebruikt + 1, totaal: puzzel.hints.length };
     },
 
     /** Speeltijd in milliseconden (stopt als het mysterie is opgelost). */
@@ -400,9 +580,11 @@ export function maakSpel(opties = {}) {
 
     score() {
       const optellen = (obj) => Object.values(obj).reduce((a, b) => a + b, 0);
+      const fouteBeschuldigingen = staat.fouteGokken.dader || 0;
       return berekenScore({
         aantalOpgelost: staat.opgelost.length,
-        fouteGokken: optellen(staat.fouteGokken),
+        fouteGokken: optellen(staat.fouteGokken) - fouteBeschuldigingen,
+        fouteBeschuldigingen,
         hints: optellen(staat.hintsGebruikt),
         speeltijdMs: spel.speeltijd(),
       });
@@ -419,6 +601,19 @@ export function maakSpel(opties = {}) {
         bericht: staat.persoonlijk ? staat.persoonlijk.bericht : "",
         van: staat.persoonlijk ? staat.persoonlijk.van : "",
       };
+    },
+
+    /** Maakt van dit spel een persoonlijke Mystery Box (of weer een gewone met null). */
+    zetPersoonlijk(gegevens) {
+      const nieuw = gegevens || null;
+      if (JSON.stringify(nieuw) === JSON.stringify(staat.persoonlijk)) return false;
+      staat = legeStaat(nieuw);
+      bewaar();
+      return true;
+    },
+
+    persoonlijk() {
+      return staat.persoonlijk ? { ...staat.persoonlijk } : null;
     },
 
     /** Opnieuw spelen. Een persoonlijke Mystery Box blijft persoonlijk. */
@@ -440,6 +635,17 @@ export function maakSpel(opties = {}) {
 // 4. KOPPELING MET DE HTML
 // ===========================================================================
 
+const SPEELSCHERMEN = ["kamer", "notitieboek", ...Object.keys(OBJECTEN)];
+
+const STATUS_TEKST = {
+  open: "Bekijk",
+  vergrendeld: "Op slot",
+  opgelost: "Opgelost ✓",
+  doorzocht: "Doorzocht ✓",
+  onthuld: "Onthuld ✓",
+  decor: "Bekijk",
+};
+
 /**
  * opties.zoektekst – het stukje na het vraagteken in de link (location.search)
  * opties.basisUrl  – adres van de pagina, nodig om persoonlijke links te maken
@@ -447,19 +653,34 @@ export function maakSpel(opties = {}) {
 export function koppelAanPagina(spel, doc = document, opties = {}) {
   let timer = null;
   let voorbeeldModus = false; // true als de maker een persoonlijke box test
+  let huidigScherm = null;
+  let vorigScherm = "kamer";
 
   const alle = (selector, binnen = doc) => Array.from(binnen.querySelectorAll(selector));
   const zet = (selector, tekst, binnen = doc) =>
     alle(selector, binnen).forEach((el) => (el.textContent = tekst));
-  const verberg = (selector, verbergen) =>
-    alle(selector).forEach((el) => (el.hidden = verbergen));
+  const verberg = (selector, verbergen, binnen = doc) =>
+    alle(selector, binnen).forEach((el) => (el.hidden = verbergen));
+  const maak = (tag, klasse, tekst) => {
+    const el = doc.createElement(tag);
+    if (klasse) el.className = klasse;
+    if (tekst !== undefined) el.textContent = tekst;
+    return el;
+  };
 
   function toonScherm(naam) {
+    if (huidigScherm && huidigScherm !== "notitieboek") vorigScherm = huidigScherm;
+    huidigScherm = naam;
     alle("[data-scherm]").forEach((scherm) => {
       scherm.hidden = scherm.dataset.scherm !== naam;
     });
+    verberg("[data-spelbalk]", !SPEELSCHERMEN.includes(naam));
+    zet("[data-voorwerp-info]", "");
+    werkSpelbalkBij();
+
     if (naam === "kamer") werkKamerBij();
-    if (zoekPuzzel(naam)) vulPuzzelScherm(naam);
+    if (OBJECTEN[naam]) vulObjectScherm(naam);
+    if (naam === "notitieboek") vulNotitieboek();
     if (naam === "einde") vulEindscherm();
     if (naam === "maker") werkLinkBij();
     if (typeof window !== "undefined" && window.scrollTo) {
@@ -467,14 +688,13 @@ export function koppelAanPagina(spel, doc = document, opties = {}) {
     }
   }
 
-  /** Naar het dossier: verder waar de speler was. */
   function naarDossier() {
     if (spel.isKlaar()) toonScherm("einde");
     else if (spel.isGestart()) toonScherm("kamer");
     else toonScherm("start");
   }
 
-  /** Laat de persoonlijke teksten zien of verbergt ze. */
+  // --- Persoonlijke teksten ---
   function pasPersoonlijkToe() {
     const p = spel.persoonlijk();
     verberg("[data-persoonlijk]", !p);
@@ -485,40 +705,123 @@ export function koppelAanPagina(spel, doc = document, opties = {}) {
     zet("[data-p-voor]", p ? p.voor : "");
     zet("[data-p-van]", p ? p.van : "");
     zet("[data-p-bericht]", p ? p.bericht : "");
-
     const naamVeld = doc.querySelector("[data-spelernaam]");
     if (naamVeld) naamVeld.value = p && p.voor ? p.voor : "";
   }
 
+  // --- Spelbalk: inventaris en notitieboek ---
+  function werkSpelbalkBij() {
+    alle("[data-inventaris]").forEach((vak) => {
+      vak.replaceChildren();
+      const items = spel.inventaris();
+      if (items.length === 0) {
+        vak.append(maak("span", "leeg", "Nog niets gevonden"));
+      }
+      for (const item of items) {
+        const knop = maak("button", "voorwerp", item.naam);
+        knop.type = "button";
+        knop.dataset.voorwerp = item.id;
+        vak.append(knop);
+      }
+    });
+    zet("[data-notitie-aantal]", String(spel.notitieboek().length));
+  }
+
+  function vulNotitieboek() {
+    alle("[data-notitieboek-lijst]").forEach((lijst) => {
+      lijst.replaceChildren();
+      for (const notitie of spel.notitieboek()) {
+        const li = maak("li");
+        li.append(maak("strong", "", notitie.titel), maak("p", "", notitie.tekst));
+        lijst.append(li);
+      }
+    });
+  }
+
+  function vondstTekst(nieuw) {
+    if (!nieuw) return "";
+    const delen = [];
+    if (nieuw.voorwerpen.length) {
+      delen.push("In je inventaris: " + nieuw.voorwerpen.map((id) => VOORWERPEN[id].naam).join(", ") + ".");
+    }
+    if (nieuw.bewijs.length) {
+      delen.push("In je notitieboek: " + nieuw.bewijs.map((id) => BEWIJS[id].titel).join(", ") + ".");
+    }
+    return delen.join(" ");
+  }
+
+  // --- Kamer ---
   function werkKamerBij() {
     alle("[data-open]").forEach((knop) => {
       const id = knop.dataset.open;
-      const opgelost = spel.isOpgelost(id);
-      const opSlot = !spel.isBeschikbaar(id);
-      knop.classList.toggle("opgelost", opgelost);
-      knop.classList.toggle("vergrendeld", opSlot);
-      knop.setAttribute("aria-disabled", opSlot ? "true" : "false");
+      const status = spel.status(id);
+      knop.classList.toggle("opgelost", ["opgelost", "doorzocht", "onthuld"].includes(status));
+      knop.classList.toggle("vergrendeld", status === "vergrendeld");
+      zet("[data-status]", STATUS_TEKST[status] || "", knop);
     });
     zet("[data-kamer-melding]", "");
   }
 
-  function vulPuzzelScherm(id) {
+  // --- Schermen per voorwerp ---
+  function vulObjectScherm(id) {
     const scherm = doc.querySelector(`[data-scherm="${id}"]`);
     if (!scherm) return;
-    const opgelost = spel.isOpgelost(id);
+    const object = OBJECTEN[id];
 
     zet("[data-feedback]", "", scherm);
     zet("[data-hint-tekst]", "", scherm);
+    zet("[data-gebruik-melding]", "", scherm);
 
-    const invoer = scherm.querySelector("[data-puzzel-form] input");
-    if (invoer) {
-      invoer.disabled = opgelost;
-      if (!opgelost) {
-        invoer.value = "";
-        invoer.focus();
-      }
+    if (object.soort === "zoeken") {
+      const uitkomst = spel.doorzoek(id);
+      zet(
+        "[data-vondst-melding]",
+        uitkomst.status === "gevonden" ? vondstTekst(uitkomst.nieuw) : "Je hebt hier alles al gevonden.",
+        scherm
+      );
+      werkSpelbalkBij();
     }
-    toonBewijsstuk(scherm, opgelost ? zoekPuzzel(id).bewijsstuk : null);
+
+    if (object.soort === "gebruiken") {
+      const onthuld = spel.isOnthuld(id);
+      verberg("[data-donker]", onthuld, scherm);
+      verberg("[data-licht]", !onthuld, scherm);
+    }
+
+    if (object.soort === "puzzel") {
+      const puzzelId = object.puzzel;
+      const opgelost = spel.isOpgelost(puzzelId);
+      const invoer = scherm.querySelector("[data-puzzel-form] input");
+      if (invoer) {
+        invoer.disabled = opgelost;
+        if (!opgelost) {
+          invoer.value = "";
+          invoer.focus();
+        }
+      }
+      alle("[data-beschuldig]", scherm).forEach((knop) => (knop.disabled = opgelost));
+      toonBewijsstuk(scherm, opgelost ? zoekPuzzel(puzzelId).bewijsstuk : null);
+    }
+
+    vulGebruikOpties(scherm);
+  }
+
+  /** Knoppen om een voorwerp uit je inventaris op dit voorwerp te gebruiken. */
+  function vulGebruikOpties(scherm) {
+    alle("[data-gebruik-opties]", scherm).forEach((vak) => {
+      vak.replaceChildren();
+      const doel = vak.dataset.doel;
+      const items = spel.inventaris();
+      const klaar = OBJECTEN[doel] && OBJECTEN[doel].soort === "gebruiken" && spel.isOnthuld(doel);
+      vak.hidden = items.length === 0 || klaar;
+      for (const item of items) {
+        const knop = maak("button", "knop stil klein", "Gebruik " + item.naam.toLowerCase());
+        knop.type = "button";
+        knop.dataset.gebruik = item.id;
+        knop.dataset.doel = doel;
+        vak.append(knop);
+      }
+    });
   }
 
   function toonBewijsstuk(scherm, tekst) {
@@ -549,6 +852,33 @@ export function koppelAanPagina(spel, doc = document, opties = {}) {
   function stopTimer() {
     if (timer) clearInterval(timer);
     timer = null;
+  }
+
+  /** Verwerkt een antwoord (formulier of beschuldiging) en toont de uitkomst. */
+  function verwerkAntwoord(puzzelId, invoerTekst, scherm, invoerVeld) {
+    const uitkomst = spel.probeer(puzzelId, invoerTekst);
+
+    alle("[data-feedback]", scherm).forEach((el) => {
+      el.textContent =
+        uitkomst.status === "goed"
+          ? [uitkomst.bericht, vondstTekst(uitkomst.nieuw)].filter(Boolean).join(" ")
+          : uitkomst.bericht;
+      el.classList.toggle("goed", uitkomst.status === "goed");
+      el.classList.toggle("fout", uitkomst.status === "fout" || uitkomst.status === "vergrendeld");
+    });
+
+    if (uitkomst.status === "goed") {
+      if (invoerVeld) invoerVeld.disabled = true;
+      alle("[data-beschuldig]", scherm).forEach((knop) => (knop.disabled = true));
+      toonBewijsstuk(scherm, uitkomst.bewijsstuk);
+      werkSpelbalkBij();
+      vulGebruikOpties(scherm);
+      if (uitkomst.klaar) {
+        setTimeout(() => toonScherm("einde"), 4000); // tijd om de ontknoping te lezen
+      }
+    } else if (invoerVeld) {
+      invoerVeld.select();
+    }
   }
 
   // --- Maker van persoonlijke Mystery Boxen ---
@@ -616,8 +946,10 @@ export function koppelAanPagina(spel, doc = document, opties = {}) {
 
   // --- Klikken (één luisteraar voor de hele pagina) ---
   doc.addEventListener("click", (event) => {
-    const el = event.target.closest("[data-actie], [data-open], [data-hint]");
-    if (!el) return;
+    const el = event.target.closest(
+      "[data-actie], [data-open], [data-hint], [data-voorwerp], [data-gebruik], [data-beschuldig]"
+    );
+    if (!el || el.disabled) return;
     const actie = el.dataset.actie;
 
     if (actie === "start") {
@@ -645,6 +977,11 @@ export function koppelAanPagina(spel, doc = document, opties = {}) {
       toonScherm("maker");
     } else if (actie === "terug") {
       toonScherm("kamer");
+    } else if (actie === "notitieboek") {
+      if (huidigScherm === "notitieboek") toonScherm(vorigScherm);
+      else toonScherm("notitieboek");
+    } else if (actie === "sluit-notitieboek") {
+      toonScherm(vorigScherm);
     } else if (actie === "opnieuw") {
       spel.reset();
       stopTimer();
@@ -653,12 +990,27 @@ export function koppelAanPagina(spel, doc = document, opties = {}) {
       toonScherm(spel.persoonlijk() ? "start" : "home");
     } else if (el.dataset.open) {
       const id = el.dataset.open;
-      if (spel.isBeschikbaar(id)) {
-        toonScherm(id);
+      const object = OBJECTEN[id];
+      if (object && object.soort === "decor") {
+        zet("[data-kamer-melding]", object.tekst);
       } else {
-        const vorige = zoekPuzzel(zoekPuzzel(id)?.vereist);
-        zet("[data-kamer-melding]", vorige ? `Dit zit nog op slot. Los eerst "${vorige.titel}" op.` : "");
+        toonScherm(id);
       }
+    } else if (el.dataset.voorwerp) {
+      const item = VOORWERPEN[el.dataset.voorwerp];
+      if (item) zet("[data-voorwerp-info]", `${item.naam}: ${item.beschrijving}`);
+    } else if (el.dataset.gebruik) {
+      const scherm = el.closest("[data-scherm]") || doc;
+      const uitkomst = spel.gebruikVoorwerp(el.dataset.gebruik, el.dataset.doel);
+      const tekst = [uitkomst.bericht, vondstTekst(uitkomst.nieuw)].filter(Boolean).join(" ");
+      if (uitkomst.status === "goed") {
+        vulObjectScherm(el.dataset.doel);
+        werkSpelbalkBij();
+      }
+      zet("[data-gebruik-melding]", tekst, scherm);
+    } else if (el.dataset.beschuldig) {
+      const scherm = el.closest("[data-scherm]") || doc;
+      verwerkAntwoord("dader", el.dataset.beschuldig, scherm, null);
     } else if (el.dataset.hint) {
       const scherm = el.closest("[data-scherm]") || doc;
       const hint = spel.volgendeHint(el.dataset.hint);
@@ -675,7 +1027,7 @@ export function koppelAanPagina(spel, doc = document, opties = {}) {
     if (event.target.closest("[data-maker-form]")) werkLinkBij();
   });
 
-  // --- Antwoorden versturen ---
+  // --- Formulieren ---
   doc.addEventListener("submit", (event) => {
     if (event.target.closest("[data-maker-form]")) {
       event.preventDefault();
@@ -685,28 +1037,9 @@ export function koppelAanPagina(spel, doc = document, opties = {}) {
     const form = event.target.closest("[data-puzzel-form]");
     if (!form) return;
     event.preventDefault();
-
-    const id = form.dataset.puzzelForm;
     const invoer = form.querySelector("input");
     const scherm = form.closest("[data-scherm]") || form;
-    const uitkomst = spel.probeer(id, invoer ? invoer.value : "");
-
-    alle("[data-feedback]", scherm).forEach((el) => {
-      el.textContent = uitkomst.bericht;
-      el.classList.toggle("goed", uitkomst.status === "goed");
-      el.classList.toggle("fout", uitkomst.status === "fout");
-    });
-
-    if (uitkomst.status === "goed") {
-      if (invoer) invoer.disabled = true;
-      toonBewijsstuk(scherm, uitkomst.bewijsstuk);
-      werkKamerBij();
-      if (uitkomst.klaar) {
-        setTimeout(() => toonScherm("einde"), 2500); // even tijd om het laatste bewijsstuk te lezen
-      }
-    } else if (invoer) {
-      invoer.select();
-    }
+    verwerkAntwoord(form.dataset.puzzelForm, invoer ? invoer.value : "", scherm, invoer);
   });
 
   // --- Beginscherm kiezen ---
@@ -714,7 +1047,7 @@ export function koppelAanPagina(spel, doc = document, opties = {}) {
   if (uitLink) {
     spel.zetPersoonlijk(uitLink); // begint alleen opnieuw als het een andere link is
   } else if (spel.persoonlijk()) {
-    spel.zetPersoonlijk(null); // geen persoonlijke link meer: gewone Mystery Box
+    spel.zetPersoonlijk(null);
   }
   pasPersoonlijkToe();
 
@@ -742,7 +1075,7 @@ if (typeof document !== "undefined" && document.querySelector) {
     opslag = null;
   }
   spel = maakSpel({ opslag });
-  window.mysteryBox = spel; // in de console te gebruiken, bijv. mysteryBox.staat
+  window.mysteryBox = spel; // in de console te gebruiken, bijv. mysteryBox.staat of mysteryBox.reset()
 
   const begin = () => {
     // Alleen koppelen als er spelschermen op de pagina staan (niet op een testpagina)
