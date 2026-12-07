@@ -256,6 +256,43 @@ textarea.invoer { padding: 12px 14px; resize: vertical; min-height: 90px; }
 .geheim-kop { font-family: "Special Elite", monospace; color: var(--stempel); margin-bottom: 6px; }
 .geheim p { font-size: 18px; margin: 0; overflow-wrap: anywhere; }
 
+/* ---------- de kamer als één scène ---------- */
+.kamer-scroll {
+  overflow-x: auto; border-radius: 18px; border: 1px solid var(--rand);
+  box-shadow: 0 24px 60px rgba(0,0,0,.45); scrollbar-width: thin;
+}
+.scene { position: relative; aspect-ratio: 16 / 10; min-width: 680px; }
+.scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hotspot {
+  position: absolute; left: var(--x); top: var(--y); width: var(--b); height: var(--h);
+  background: transparent; border: 2px solid transparent; border-radius: 14px;
+  padding: 0; cursor: pointer; color: var(--ink);
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.hotspot:hover, .hotspot:focus-visible {
+  border-color: rgba(255, 211, 122, .85); background: rgba(255, 211, 122, .07); outline: none;
+  box-shadow: 0 0 0 4px rgba(255, 211, 122, .15), 0 0 36px rgba(255, 211, 122, .3);
+}
+.chip {
+  position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -6px);
+  white-space: nowrap; pointer-events: none; z-index: 2;
+  background: rgba(6, 14, 18, .9); border: 1px solid var(--rand); border-radius: 999px;
+  padding: 3px 12px; font-size: 13px; opacity: 0; transition: opacity .2s;
+}
+.chip .naam { font-weight: 600; }
+.hotspot:hover .chip, .hotspot:focus-visible .chip { opacity: 1; }
+.hotspot.opgelost .chip [data-status] { color: var(--goed); }
+.hotspot.vergrendeld .chip [data-status] { color: #ffd37a; }
+.hotspot.opgelost::after {
+  content: "✓"; position: absolute; top: -12px; right: -12px; width: 28px; height: 28px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--goed); color: #06221a; font-weight: 700; font-size: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.4);
+}
+.sleep-hint { display: none; }
+@media (hover: none) { .chip { opacity: .92; } }
+@media (max-width: 720px) { .sleep-hint { display: inline; } }
+
 /* ---------- spelbalk: inventaris + notitieboek ---------- */
 .spelbalk {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
