@@ -133,110 +133,157 @@
 
     <!-- ================= DE KAMER ================= -->
     <section data-scherm="kamer" hidden>
-      <div class="kamer">
-        <div class="lamp" aria-hidden="true"></div>
+      <div class="kamer-scroll" data-midden>
+        <div class="scene">
+          <svg class="kamer-tekening" viewBox="0 0 1600 1000" aria-hidden="true">
+            <defs>
+              <linearGradient id="g-muur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10232a"/><stop offset="1" stop-color="#1d3640"/></linearGradient>
+              <linearGradient id="g-vloer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2019"/><stop offset="1" stop-color="#120d0a"/></linearGradient>
+              <radialGradient id="g-plafond" cx="50%" cy="0%" r="75%"><stop offset="0" stop-color="#ffe6b0" stop-opacity=".26"/><stop offset="1" stop-color="#ffe6b0" stop-opacity="0"/></radialGradient>
+              <radialGradient id="g-vignet" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+              <linearGradient id="g-lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081427"/><stop offset="1" stop-color="#1b2d52"/></linearGradient>
+              <linearGradient id="g-kegel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b0" stop-opacity=".35"/><stop offset="1" stop-color="#ffe6b0" stop-opacity="0"/></linearGradient>
+            </defs>
 
-        <div class="muur-rij">
-          <button class="object" data-open="whiteboard">
-            <svg viewBox="0 0 170 120" aria-hidden="true">
-              <rect x="12" y="10" width="146" height="88" rx="4" fill="#e9eef0" stroke="#8a9aa0" stroke-width="4"/>
-              <path d="M28 32h40M28 46h58M28 60h30M100 30l20 20M120 30l-20 20" stroke="#3b6ea8" stroke-width="3" stroke-linecap="round"/>
-              <path d="M96 72h44" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/>
-              <rect x="40" y="98" width="90" height="6" rx="2" fill="#8a9aa0"/>
-            </svg>
-            <span class="naam">Whiteboard</span>
-            <span class="status" data-status></span>
+            <!-- muur en vloer -->
+            <rect width="1600" height="654" fill="url(#g-muur)"/>
+            <path d="M0 470H1600" stroke="#0e1f25" stroke-width="4"/>
+            <path d="M100 470V640M300 470V640M500 470V640M700 470V640M900 470V640M1100 470V640M1300 470V640M1500 470V640" stroke="#0e1f25" stroke-width="3"/>
+            <rect y="640" width="1600" height="16" fill="#0b171c"/>
+            <rect y="654" width="1600" height="346" fill="url(#g-vloer)"/>
+            <path d="M5 654L-1000 1000M80 654L-830 1000M155 654L-660 1000M230 654L-490 1000M305 654L-320 1000M380 654L-150 1000M455 654L20 1000M530 654L190 1000M606 654L360 1000M681 654L530 1000M756 654L700 1000M831 654L870 1000M906 654L1040 1000M981 654L1210 1000M1056 654L1380 1000M1131 654L1550 1000M1207 654L1720 1000M1282 654L1890 1000M1357 654L2060 1000M1432 654L2230 1000M1507 654L2400 1000M1582 654L2570 1000M0 690H1600M0 740H1600M0 810H1600M0 900H1600" stroke="#000" stroke-opacity=".28" stroke-width="3" fill="none"/>
+
+            <!-- raam met maanlicht -->
+            <rect x="90" y="110" width="240" height="300" rx="4" fill="url(#g-lucht)" stroke="#3a4f57" stroke-width="14"/>
+            <circle cx="262" cy="175" r="30" fill="#f4efe3"/><circle cx="276" cy="168" r="28" fill="#0d1b30"/>
+            <g fill="#f4efe3" opacity=".8"><circle cx="130" cy="150" r="2"/><circle cx="180" cy="230" r="1.5"/><circle cx="230" cy="140" r="1.5"/><circle cx="150" cy="320" r="1.5"/><circle cx="300" cy="280" r="2"/><circle cx="205" cy="370" r="1.2"/><circle cx="120" cy="250" r="1.2"/></g>
+            <path d="M210 110V410M90 260H330" stroke="#3a4f57" stroke-width="10"/>
+            <rect x="74" y="406" width="272" height="18" rx="3" fill="#2b3d44"/>
+            <path d="M100 660L330 660L520 1000H0V820z" fill="#9fc3ff" opacity=".05"/>
+
+            <!-- klok: 20:45 -->
+            <circle cx="1240" cy="150" r="46" fill="#e9eef0" stroke="#2b3d44" stroke-width="8"/>
+            <path d="M1240 150h-34M1240 150l-21 3" stroke="#1b2a30" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="1240" cy="150" r="5" fill="#e5484d"/>
+
+            <!-- whiteboard -->
+            <rect x="420" y="110" width="400" height="250" rx="4" fill="#e9eef0" stroke="#8a9aa0" stroke-width="12"/>
+            <g font-family="Special Elite, Courier New, monospace" font-size="30" fill="#3b6ea8">
+              <text x="455" y="170">E = m·c²</text><text x="640" y="175">v = s / t</text><text x="470" y="245">H₂O</text>
+            </g>
+            <path d="M600 215l60 40M660 215l-60 40" stroke="#3b6ea8" stroke-width="5" stroke-linecap="round"/>
+            <text x="455" y="320" font-family="Special Elite, Courier New, monospace" font-size="26" fill="#e5484d">Wedstrijd morgen 09:00!</text>
+            <rect x="500" y="364" width="240" height="12" rx="3" fill="#8a9aa0"/>
+
+            <!-- prikbord -->
+            <rect x="900" y="130" width="240" height="200" rx="4" fill="#b98a5a" stroke="#6e4a2c" stroke-width="10"/>
+            <g fill="#f4efe3">
+              <rect x="925" y="155" width="52" height="66" transform="rotate(-5 951 188)"/>
+              <rect x="994" y="150" width="52" height="66" transform="rotate(3 1020 183)"/>
+              <rect x="1063" y="157" width="52" height="66" transform="rotate(-2 1089 190)"/>
+              <rect x="960" y="250" width="120" height="50" transform="rotate(1 1020 275)"/>
+            </g>
+            <g fill="#3b6ea8"><circle cx="951" cy="185" r="12" fill="#3b6ea8"/><circle cx="1020" cy="180" r="12" fill="#3f8f5a"/><circle cx="1089" cy="187" r="12" fill="#8a4fb0"/></g>
+            <path d="M951 158L1020 153L1089 160" stroke="#e5484d" stroke-width="3" fill="none"/>
+            <g fill="#e5484d"><circle cx="951" cy="158" r="6"/><circle cx="1020" cy="153" r="6"/><circle cx="1089" cy="160" r="6"/></g>
+            <text x="1020" y="284" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-size="24" fill="#2a2420">WIE?</text>
+
+            <!-- boekenkast -->
+            <rect x="1400" y="190" width="180" height="720" fill="#3e2c20"/>
+            <rect x="1412" y="200" width="156" height="700" fill="#24180f"/>
+            <rect x="1418" y="226" width="16" height="124" fill="#3b6ea8"/><rect x="1436" y="256" width="24" height="94" fill="#6b5a8a"/><rect x="1482" y="244" width="24" height="106" fill="#6b5a8a"/><rect x="1508" y="226" width="24" height="124" fill="#2b3d44"/><rect x="1534" y="251" width="24" height="99" fill="#3b6ea8"/><rect x="1418" y="415" width="24" height="90" fill="#b8673f"/><rect x="1444" y="413" width="16" height="92" fill="#c9a45a"/><rect x="1462" y="385" width="20" height="120" fill="#6b5a8a"/><rect x="1484" y="388" width="24" height="117" fill="#3f8f5a"/><rect x="1510" y="407" width="24" height="98" fill="#c9a45a"/><rect x="1418" y="554" width="16" height="106" fill="#b8673f"/><rect x="1436" y="544" width="20" height="116" fill="#6b5a8a"/><rect x="1458" y="536" width="20" height="124" fill="#6b5a8a"/><rect x="1480" y="549" width="16" height="111" fill="#b8673f"/><rect x="1498" y="553" width="12" height="107" fill="#6b5a8a"/><rect x="1512" y="550" width="16" height="110" fill="#6b5a8a"/><rect x="1530" y="557" width="12" height="103" fill="#b8673f"/><rect x="1418" y="721" width="12" height="94" fill="#3f8f5a"/><rect x="1432" y="720" width="24" height="95" fill="#c9a45a"/><rect x="1458" y="716" width="24" height="99" fill="#8a4f3a"/><rect x="1484" y="718" width="24" height="97" fill="#8a4f3a"/><rect x="1510" y="701" width="12" height="114" fill="#b8673f"/><rect x="1524" y="693" width="20" height="122" fill="#3b6ea8"/>
+            <path d="M1412 350H1568M1412 505H1568M1412 660H1568M1412 815H1568" stroke="#4e3828" stroke-width="10"/>
+
+            <!-- bureau -->
+            <ellipse cx="670" cy="905" rx="420" ry="28" fill="#000" opacity=".35"/>
+            <rect x="310" y="640" width="28" height="262" fill="#3e2c20"/>
+            <rect x="1012" y="640" width="28" height="262" fill="#3e2c20"/>
+            <rect x="300" y="618" width="740" height="34" fill="#4e3828"/>
+            <rect x="286" y="590" width="768" height="30" rx="4" fill="#6b4a35"/>
+            <rect x="286" y="590" width="768" height="6" rx="3" fill="#86603f"/>
+            <!-- bureaula -->
+            <rect x="805" y="650" width="230" height="104" fill="#4e3828"/>
+            <rect x="817" y="660" width="206" height="84" rx="4" fill="#6e4f3a" stroke="#3e2c20" stroke-width="3"/>
+            <rect x="880" y="672" width="80" height="12" rx="6" fill="#c9d6d8"/>
+            <g fill="#1b2a30" stroke="#9fb5b9" stroke-width="2">
+              <rect x="868" y="698" width="22" height="32" rx="3"/><rect x="896" y="698" width="22" height="32" rx="3"/><rect x="924" y="698" width="22" height="32" rx="3"/><rect x="952" y="698" width="22" height="32" rx="3"/>
+            </g>
+
+            <!-- bureaulamp -->
+            <path d="M380 470L250 590H510z" fill="url(#g-kegel)"/>
+            <ellipse cx="350" cy="588" rx="34" ry="8" fill="#2b3d44"/>
+            <path d="M350 584L330 520L382 470" stroke="#2b3d44" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M360 452l50 18-14 26z" fill="#3a4f57"/>
+
+            <!-- laptop -->
+            <rect x="480" y="466" width="215" height="122" rx="8" fill="#26363c"/>
+            <rect x="491" y="477" width="193" height="100" rx="3" fill="#071014"/>
+            <rect x="505" y="492" width="90" height="8" rx="3" fill="#3dd68c" opacity=".85"/>
+            <rect x="505" y="512" width="140" height="6" rx="3" fill="#3dd68c" opacity=".45"/>
+            <rect x="505" y="528" width="115" height="6" rx="3" fill="#3dd68c" opacity=".45"/>
+            <rect x="560" y="548" width="56" height="18" rx="4" fill="none" stroke="#e5484d" stroke-width="3"/>
+            <path d="M462 588h252l18 12H444z" fill="#3a4f57"/>
+
+            <!-- koffiebeker en papieren -->
+            <rect x="755" y="548" width="34" height="42" rx="5" fill="#e9eef0"/>
+            <path d="M789 558a12 12 0 0 1 0 22" stroke="#e9eef0" stroke-width="6" fill="none"/>
+            <path d="M840 584l70-8 6 12-70 6z" fill="#f4efe3"/><path d="M850 578l64-12 6 10-64 12z" fill="#e9dfc8"/>
+
+            <!-- prullenbak -->
+            <ellipse cx="1112" cy="902" rx="64" ry="12" fill="#000" opacity=".35"/>
+            <circle cx="1095" cy="770" r="18" fill="#f4efe3"/><circle cx="1125" cy="764" r="15" fill="#e9dfc8"/>
+            <rect x="1110" y="748" width="26" height="18" fill="#f4efe3" transform="rotate(22 1123 757)"/>
+            <path d="M1056 776h112l-12 124h-88z" fill="#4c6670"/>
+            <path d="M1056 776h112" stroke="#6f8a94" stroke-width="8" stroke-linecap="round"/>
+            <path d="M1088 796l3 90M1112 796v90M1136 796l-3 90" stroke="#3a4f57" stroke-width="4"/>
+
+            <!-- kluis -->
+            <ellipse cx="1280" cy="888" rx="105" ry="14" fill="#000" opacity=".4"/>
+            <rect x="1192" y="664" width="176" height="218" rx="10" fill="#3a4f57"/>
+            <rect x="1206" y="678" width="148" height="190" rx="6" fill="#2b3d44"/>
+            <circle cx="1280" cy="770" r="40" fill="#1b2a30" stroke="#9fb5b9" stroke-width="5"/>
+            <circle cx="1280" cy="770" r="11" fill="#9fb5b9"/>
+            <path d="M1280 730v12M1280 798v12M1240 770h12M1308 770h12" stroke="#9fb5b9" stroke-width="4"/>
+            <rect x="1336" y="752" width="10" height="36" rx="5" fill="#c9d6d8"/>
+
+            <!-- plant -->
+            <ellipse cx="195" cy="902" rx="80" ry="12" fill="#000" opacity=".35"/>
+            <path d="M195 790C160 720 110 700 80 708c20 40 65 70 115 82zM195 790c30-70 80-95 118-88-16 44-62 72-118 88zM195 790c-18-90 0-150 30-178 22 50 10 115-30 178zM195 790c-40-60-50-120-38-160 30 30 44 90 38 160z" fill="#3f8f5a"/>
+            <path d="M195 790c-8-60-4-110 16-150" stroke="#2c6b42" stroke-width="4" fill="none"/>
+            <path d="M140 786h110l-14 114h-82z" fill="#b8673f"/>
+            <rect x="132" y="776" width="126" height="20" rx="5" fill="#cc7a50"/>
+
+            <!-- plafondlamp en sfeer -->
+            <path d="M800 0v40" stroke="#2b3d44" stroke-width="4"/>
+            <path d="M760 40h80l18 34H742z" fill="#2b3d44"/>
+            <rect width="1600" height="1000" fill="url(#g-plafond)"/>
+            <rect width="1600" height="1000" fill="url(#g-vignet)"/>
+          </svg>
+          <button class="hotspot" data-open="whiteboard" style="--x:26.25%;--y:10.4%;--b:25.00%;--h:26.2%">
+            <span class="chip"><span class="naam">Whiteboard</span> · <span data-status>Bekijk</span></span>
           </button>
-
-          <button class="object" data-open="prikbord">
-            <svg viewBox="0 0 170 120" aria-hidden="true">
-              <rect x="18" y="10" width="134" height="96" rx="4" fill="#b98a5a" stroke="#7a5534" stroke-width="5"/>
-              <rect x="30" y="24" width="30" height="38" fill="#f4efe3" transform="rotate(-5 45 43)"/>
-              <rect x="70" y="20" width="30" height="38" fill="#f4efe3" transform="rotate(3 85 39)"/>
-              <rect x="110" y="26" width="30" height="38" fill="#f4efe3" transform="rotate(-2 125 45)"/>
-              <circle cx="45" cy="26" r="3.5" fill="#e5484d"/><circle cx="85" cy="22" r="3.5" fill="#e5484d"/><circle cx="125" cy="28" r="3.5" fill="#e5484d"/>
-              <circle cx="45" cy="40" r="6" fill="#9fb5b9"/><circle cx="85" cy="36" r="6" fill="#9fb5b9"/><circle cx="125" cy="42" r="6" fill="#9fb5b9"/>
-              <path d="M45 26L85 22L125 28" stroke="#e5484d" stroke-width="1.5" fill="none"/>
-              <rect x="36" y="76" width="98" height="18" fill="#f4efe3"/>
-              <text x="85" y="89" text-anchor="middle" font-family="Special Elite, monospace" font-size="11" fill="#2a2420">WIE?</text>
-            </svg>
-            <span class="naam">Prikbord</span>
-            <span class="status" data-status></span>
+          <button class="hotspot" data-open="prikbord" style="--x:56.00%;--y:12.4%;--b:15.62%;--h:21.2%">
+            <span class="chip"><span class="naam">Prikbord</span> · <span data-status>Bekijk</span></span>
           </button>
-
-          <button class="object" data-open="kluis">
-            <svg viewBox="0 0 170 120" aria-hidden="true">
-              <rect x="38" y="6" width="94" height="106" rx="6" fill="#3a4f57"/>
-              <rect x="46" y="14" width="78" height="90" rx="4" fill="#2b3d44"/>
-              <circle cx="85" cy="56" r="22" fill="#1b2a30" stroke="#9fb5b9" stroke-width="3"/>
-              <circle cx="85" cy="56" r="6" fill="#9fb5b9"/>
-              <path d="M85 34v8M85 70v8M63 56h8M99 56h8" stroke="#9fb5b9" stroke-width="2"/>
-              <rect x="112" y="48" width="6" height="18" rx="3" fill="#c9d6d8"/>
-            </svg>
-            <span class="naam">Kluis</span>
-            <span class="status" data-status></span>
+          <button class="hotspot" data-open="kluis" style="--x:74.12%;--y:65.8%;--b:11.75%;--h:23.2%">
+            <span class="chip"><span class="naam">Kluis</span> · <span data-status>Bekijk</span></span>
           </button>
-        </div>
-
-        <div class="bureau">
-          <button class="object" data-open="laptop">
-            <svg viewBox="0 0 170 120" aria-hidden="true">
-              <rect x="25" y="8" width="120" height="80" rx="6" fill="#26363c"/>
-              <rect x="32" y="15" width="106" height="66" rx="2" fill="#071014"/>
-              <rect x="40" y="26" width="50" height="5" rx="2" fill="#3dd68c" opacity=".8"/>
-              <rect x="40" y="38" width="76" height="4" rx="2" fill="#3dd68c" opacity=".45"/>
-              <rect x="40" y="48" width="64" height="4" rx="2" fill="#3dd68c" opacity=".45"/>
-              <rect x="70" y="60" width="30" height="12" rx="3" fill="none" stroke="#e5484d" stroke-width="2"/>
-              <path d="M10 92h150l-10 16H20z" fill="#3a4f57"/>
-              <rect x="70" y="94" width="30" height="4" rx="2" fill="#26363c"/>
-            </svg>
-            <span class="naam">Laptop</span>
-            <span class="status" data-status></span>
+          <button class="hotspot" data-open="laptop" style="--x:27.50%;--y:46.0%;--b:18.44%;--h:15.0%">
+            <span class="chip"><span class="naam">Laptop</span> · <span data-status>Bekijk</span></span>
           </button>
-
-          <button class="object" data-open="la">
-            <svg viewBox="0 0 170 120" aria-hidden="true">
-              <rect x="22" y="30" width="126" height="80" rx="4" fill="#5b4130"/>
-              <rect x="30" y="40" width="110" height="60" rx="3" fill="#6e4f3a" stroke="#4a3426" stroke-width="2"/>
-              <rect x="62" y="48" width="46" height="8" rx="4" fill="#c9d6d8"/>
-              <g fill="#1b2a30" stroke="#9fb5b9" stroke-width="1.5">
-                <rect x="55" y="66" width="13" height="18" rx="2"/><rect x="71" y="66" width="13" height="18" rx="2"/>
-                <rect x="87" y="66" width="13" height="18" rx="2"/><rect x="103" y="66" width="13" height="18" rx="2"/>
-              </g>
-              <g font-family="Courier New, monospace" font-size="11" fill="#9fb5b9" text-anchor="middle">
-                <text x="61.5" y="79">?</text><text x="77.5" y="79">?</text><text x="93.5" y="79">?</text><text x="109.5" y="79">?</text>
-              </g>
-            </svg>
-            <span class="naam">Bureaula</span>
-            <span class="status" data-status></span>
+          <button class="hotspot" data-open="la" style="--x:50.31%;--y:64.8%;--b:14.50%;--h:10.8%">
+            <span class="chip"><span class="naam">Bureaula</span> · <span data-status>Bekijk</span></span>
           </button>
-
-          <button class="object" data-open="prullenbak">
-            <svg viewBox="0 0 170 120" aria-hidden="true">
-              <circle cx="70" cy="34" r="12" fill="#f4efe3"/><circle cx="92" cy="30" r="10" fill="#e9dfc8"/>
-              <rect x="96" y="20" width="18" height="12" fill="#f4efe3" transform="rotate(20 105 26)"/>
-              <path d="M48 36h74l-9 74H57z" fill="#4c6670"/>
-              <path d="M48 36h74" stroke="#6f8a94" stroke-width="5" stroke-linecap="round"/>
-              <path d="M70 50l3 50M85 50v50M100 50l-3 50" stroke="#3a4f57" stroke-width="3"/>
-            </svg>
-            <span class="naam">Prullenbak</span>
-            <span class="status" data-status></span>
+          <button class="hotspot" data-open="prullenbak" style="--x:65.50%;--y:74.0%;--b:8.00%;--h:16.6%">
+            <span class="chip"><span class="naam">Prullenbak</span> · <span data-status>Bekijk</span></span>
           </button>
-
-          <button class="object" data-open="plant">
-            <svg viewBox="0 0 170 120" aria-hidden="true">
-              <path d="M85 74C70 50 52 44 40 46c8 14 24 24 45 28zM85 74c12-26 30-34 44-32-6 16-22 26-44 32zM85 74c-6-30 0-52 10-62 8 18 4 40-10 62z" fill="#3f8f5a"/>
-              <path d="M85 74c-4-20-2-36 4-46" stroke="#2c6b42" stroke-width="2" fill="none"/>
-              <path d="M62 74h46l-6 36H68z" fill="#b8673f"/>
-              <rect x="58" y="70" width="54" height="9" rx="3" fill="#cc7a50"/>
-            </svg>
-            <span class="naam">Plant</span>
-            <span class="status" data-status></span>
+          <button class="hotspot" data-open="plant" style="--x:4.62%;--y:60.0%;--b:15.62%;--h:30.0%">
+            <span class="chip"><span class="naam">Plant</span> · <span data-status>Bekijk</span></span>
           </button>
         </div>
       </div>
       <p class="melding" data-kamer-melding role="status"></p>
-      <p class="uitleg">Klik op een voorwerp om het te onderzoeken. Wat je vindt, komt in je inventaris en je notitieboek.</p>
+      <p class="uitleg">Klik op iets in de kamer om het te onderzoeken. Wat je vindt, komt in je inventaris en je notitieboek.<span class="sleep-hint"> Sleep de kamer opzij om alles te zien.</span></p>
     </section>
 
     <!-- ================= LAPTOP ================= -->
