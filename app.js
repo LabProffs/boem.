@@ -36,7 +36,8 @@
  *     data-scherm="notitieboek"  al het verzamelde bewijs
  *     data-scherm="einde"        certificaat
  *
- *   Kamer:
+ *   Kamer (één tekening met klikbare plekken eroverheen):
+ *     <div data-midden>                    scrollvak; begint op een smal scherm in het midden
  *     <button data-open="laptop"> ... <span data-status></span></button>   één knop per voorwerp
  *       → krijgt de class "vergrendeld" of "opgelost"; data-status wordt gevuld met tekst
  *     <p data-kamer-melding>
@@ -751,7 +752,13 @@ export function koppelAanPagina(spel, doc = document, opties = {}) {
   }
 
   // --- Kamer ---
+  let kamerGecentreerd = false;
   function werkKamerBij() {
+    // Op een smal scherm de kamer de eerste keer in het midden laten beginnen
+    if (!kamerGecentreerd) {
+      alle("[data-midden]").forEach((el) => (el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2));
+      kamerGecentreerd = true;
+    }
     alle("[data-open]").forEach((knop) => {
       const id = knop.dataset.open;
       const status = spel.status(id);
