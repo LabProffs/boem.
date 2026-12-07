@@ -48,7 +48,7 @@ de spelers.
 
 ### 1. Het spel openen
  
-1. Klik op deze link: **https://GEBRUIKERSNAAM.github.io/REPOSITORY/**
+1. Klik op deze link: [**https://GEBRUIKERSNAAM.github.io/REPOSITORY/**](https://labproffs.github.io/boem./)
    (Heb je een **persoonlijke link** gekregen, bijvoorbeeld voor een verjaardag? Gebruik dan precies die link.)
 2. Het spel opent in je browser. Het werkt het beste in Chrome, Edge, Firefox of Safari.
 3. Klik op **Speel Dossier 001**.
