@@ -20,13 +20,22 @@
     <button class="knop stil klein" data-actie="stop-voorbeeld">Stop voorbeeld</button>
   </div>
 
+  <div class="spelbalk" data-spelbalk hidden>
+    <div class="inventaris">
+      <span class="label">Inventaris</span>
+      <div class="items" data-inventaris></div>
+    </div>
+    <button class="knop stil klein" data-actie="notitieboek">Notitieboek (<span data-notitie-aantal>0</span>)</button>
+    <p class="voorwerp-info" data-voorwerp-info role="status"></p>
+  </div>
+
   <main>
     <!-- ================= STARTSCHERM: ALLE DOSSIERS ================= -->
     <section data-scherm="home">
       <div class="held">
         <div class="held-tekst">
           <h1>Los het mysterie op</h1>
-          <p class="intro">Verzamel aanwijzingen, kraak geheime codes en open de laatste kluis. Elke Mystery Box is een online escape room van 10 tot 20 minuten.</p>
+          <p class="intro">Verzamel aanwijzingen, kraak geheime codes en open de laatste kluis. Elke Mystery Box is een online escape room van 15 tot 25 minuten.</p>
           <button class="knop groot" data-actie="kies-dossier">Speel Dossier 001</button>
         </div>
         <svg class="doos" viewBox="0 0 260 230" aria-hidden="true">
@@ -48,8 +57,8 @@
         <article class="dossierkaart">
           <div class="stempel klein">Dossier 001</div>
           <h3>Het verdwenen prototype</h3>
-          <p>Het winnende prototype is verdwenen uit het lab. Vind het voordat de wedstrijd begint.</p>
-          <p class="meta">3 puzzels · 10–20 minuten</p>
+          <p>Het winnende prototype is verdwenen uit het lab. Drie verdachten, één waarheid.</p>
+          <p class="meta">7 voorwerpen · 4 puzzels · 15–25 minuten</p>
           <button class="knop" data-actie="kies-dossier">Speel nu</button>
         </article>
         <article class="dossierkaart binnenkort">
@@ -113,8 +122,8 @@
         <div class="stempel">Dossier 001</div>
         <p class="voor-wie" data-persoonlijk hidden>Speciaal gemaakt voor <b data-p-voor></b><span data-p-van-regel> door <b data-p-van></b></span></p>
         <h1>Het verdwenen prototype</h1>
-        <p class="verhaal">Het is 20:45 uur. Morgen vindt de grote uitvinderswedstrijd plaats, maar het winnende prototype is spoorloos verdwenen uit het laboratorium. De beveiligingscamera is uitgevallen, de computer is vergrendeld en er ligt een vreemd gecodeerd briefje op tafel.</p>
-        <p class="verhaal">Jij bent ingeschakeld om het mysterie op te lossen. Kun je het prototype terugvinden voordat de wedstrijd begint?</p>
+        <p class="verhaal">Het is 20:45 uur. Morgen vindt de grote uitvinderswedstrijd plaats, maar het winnende prototype is spoorloos verdwenen uit het laboratorium. De camera is uitgevallen, de laptop is vergrendeld en de kluis zit op slot.</p>
+        <p class="verhaal">Drie mensen hebben een sleutel van het lab. Doorzoek de kamer, verzamel bewijs in je notitieboek en ontdek wie het prototype heeft weggehaald, en waarom.</p>
         <label for="naam">Naam van de detective</label>
         <input id="naam" class="invoer" data-spelernaam autocomplete="off" placeholder="Bijvoorbeeld: Sam" maxlength="30">
         <button class="knop" data-actie="start">Open het dossier</button>
@@ -126,6 +135,49 @@
     <section data-scherm="kamer" hidden>
       <div class="kamer">
         <div class="lamp" aria-hidden="true"></div>
+
+        <div class="muur-rij">
+          <button class="object" data-open="whiteboard">
+            <svg viewBox="0 0 170 120" aria-hidden="true">
+              <rect x="12" y="10" width="146" height="88" rx="4" fill="#e9eef0" stroke="#8a9aa0" stroke-width="4"/>
+              <path d="M28 32h40M28 46h58M28 60h30M100 30l20 20M120 30l-20 20" stroke="#3b6ea8" stroke-width="3" stroke-linecap="round"/>
+              <path d="M96 72h44" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/>
+              <rect x="40" y="98" width="90" height="6" rx="2" fill="#8a9aa0"/>
+            </svg>
+            <span class="naam">Whiteboard</span>
+            <span class="status" data-status></span>
+          </button>
+
+          <button class="object" data-open="prikbord">
+            <svg viewBox="0 0 170 120" aria-hidden="true">
+              <rect x="18" y="10" width="134" height="96" rx="4" fill="#b98a5a" stroke="#7a5534" stroke-width="5"/>
+              <rect x="30" y="24" width="30" height="38" fill="#f4efe3" transform="rotate(-5 45 43)"/>
+              <rect x="70" y="20" width="30" height="38" fill="#f4efe3" transform="rotate(3 85 39)"/>
+              <rect x="110" y="26" width="30" height="38" fill="#f4efe3" transform="rotate(-2 125 45)"/>
+              <circle cx="45" cy="26" r="3.5" fill="#e5484d"/><circle cx="85" cy="22" r="3.5" fill="#e5484d"/><circle cx="125" cy="28" r="3.5" fill="#e5484d"/>
+              <circle cx="45" cy="40" r="6" fill="#9fb5b9"/><circle cx="85" cy="36" r="6" fill="#9fb5b9"/><circle cx="125" cy="42" r="6" fill="#9fb5b9"/>
+              <path d="M45 26L85 22L125 28" stroke="#e5484d" stroke-width="1.5" fill="none"/>
+              <rect x="36" y="76" width="98" height="18" fill="#f4efe3"/>
+              <text x="85" y="89" text-anchor="middle" font-family="Special Elite, monospace" font-size="11" fill="#2a2420">WIE?</text>
+            </svg>
+            <span class="naam">Prikbord</span>
+            <span class="status" data-status></span>
+          </button>
+
+          <button class="object" data-open="kluis">
+            <svg viewBox="0 0 170 120" aria-hidden="true">
+              <rect x="38" y="6" width="94" height="106" rx="6" fill="#3a4f57"/>
+              <rect x="46" y="14" width="78" height="90" rx="4" fill="#2b3d44"/>
+              <circle cx="85" cy="56" r="22" fill="#1b2a30" stroke="#9fb5b9" stroke-width="3"/>
+              <circle cx="85" cy="56" r="6" fill="#9fb5b9"/>
+              <path d="M85 34v8M85 70v8M63 56h8M99 56h8" stroke="#9fb5b9" stroke-width="2"/>
+              <rect x="112" y="48" width="6" height="18" rx="3" fill="#c9d6d8"/>
+            </svg>
+            <span class="naam">Kluis</span>
+            <span class="status" data-status></span>
+          </button>
+        </div>
+
         <div class="bureau">
           <button class="object" data-open="laptop">
             <svg viewBox="0 0 170 120" aria-hidden="true">
@@ -139,48 +191,60 @@
               <rect x="70" y="94" width="30" height="4" rx="2" fill="#26363c"/>
             </svg>
             <span class="naam">Laptop</span>
-            <span class="status"></span>
+            <span class="status" data-status></span>
           </button>
 
-          <button class="object" data-open="briefje">
+          <button class="object" data-open="la">
             <svg viewBox="0 0 170 120" aria-hidden="true">
-              <g transform="rotate(-8 85 70)">
-                <rect x="40" y="40" width="96" height="70" rx="2" fill="#f4efe3"/>
-                <rect x="40" y="40" width="96" height="10" fill="#e9dfc8"/>
-                <rect x="54" y="62" width="58" height="8" rx="2" fill="#2a2420" opacity=".8"/>
-                <rect x="54" y="78" width="70" height="3" rx="1" fill="#2a2420" opacity=".3"/>
-                <rect x="54" y="88" width="48" height="3" rx="1" fill="#2a2420" opacity=".3"/>
+              <rect x="22" y="30" width="126" height="80" rx="4" fill="#5b4130"/>
+              <rect x="30" y="40" width="110" height="60" rx="3" fill="#6e4f3a" stroke="#4a3426" stroke-width="2"/>
+              <rect x="62" y="48" width="46" height="8" rx="4" fill="#c9d6d8"/>
+              <g fill="#1b2a30" stroke="#9fb5b9" stroke-width="1.5">
+                <rect x="55" y="66" width="13" height="18" rx="2"/><rect x="71" y="66" width="13" height="18" rx="2"/>
+                <rect x="87" y="66" width="13" height="18" rx="2"/><rect x="103" y="66" width="13" height="18" rx="2"/>
               </g>
-              <rect x="112" y="38" width="8" height="70" rx="3" fill="#e5484d" transform="rotate(30 116 73)"/>
+              <g font-family="Courier New, monospace" font-size="11" fill="#9fb5b9" text-anchor="middle">
+                <text x="61.5" y="79">?</text><text x="77.5" y="79">?</text><text x="93.5" y="79">?</text><text x="109.5" y="79">?</text>
+              </g>
             </svg>
-            <span class="naam">Briefje</span>
-            <span class="status"></span>
+            <span class="naam">Bureaula</span>
+            <span class="status" data-status></span>
           </button>
 
-          <button class="object" data-open="kluis">
+          <button class="object" data-open="prullenbak">
             <svg viewBox="0 0 170 120" aria-hidden="true">
-              <rect x="38" y="6" width="94" height="106" rx="6" fill="#3a4f57"/>
-              <rect x="46" y="14" width="78" height="90" rx="4" fill="#2b3d44"/>
-              <circle cx="85" cy="56" r="22" fill="#1b2a30" stroke="#9fb5b9" stroke-width="3"/>
-              <circle cx="85" cy="56" r="6" fill="#9fb5b9"/>
-              <path d="M85 34v8M85 70v8M63 56h8M99 56h8" stroke="#9fb5b9" stroke-width="2"/>
-              <rect x="112" y="48" width="6" height="18" rx="3" fill="#c9d6d8"/>
+              <circle cx="70" cy="34" r="12" fill="#f4efe3"/><circle cx="92" cy="30" r="10" fill="#e9dfc8"/>
+              <rect x="96" y="20" width="18" height="12" fill="#f4efe3" transform="rotate(20 105 26)"/>
+              <path d="M48 36h74l-9 74H57z" fill="#4c6670"/>
+              <path d="M48 36h74" stroke="#6f8a94" stroke-width="5" stroke-linecap="round"/>
+              <path d="M70 50l3 50M85 50v50M100 50l-3 50" stroke="#3a4f57" stroke-width="3"/>
             </svg>
-            <span class="naam">Kluis</span>
-            <span class="status"></span>
+            <span class="naam">Prullenbak</span>
+            <span class="status" data-status></span>
+          </button>
+
+          <button class="object" data-open="plant">
+            <svg viewBox="0 0 170 120" aria-hidden="true">
+              <path d="M85 74C70 50 52 44 40 46c8 14 24 24 45 28zM85 74c12-26 30-34 44-32-6 16-22 26-44 32zM85 74c-6-30 0-52 10-62 8 18 4 40-10 62z" fill="#3f8f5a"/>
+              <path d="M85 74c-4-20-2-36 4-46" stroke="#2c6b42" stroke-width="2" fill="none"/>
+              <path d="M62 74h46l-6 36H68z" fill="#b8673f"/>
+              <rect x="58" y="70" width="54" height="9" rx="3" fill="#cc7a50"/>
+            </svg>
+            <span class="naam">Plant</span>
+            <span class="status" data-status></span>
           </button>
         </div>
       </div>
       <p class="melding" data-kamer-melding role="status"></p>
-      <p class="uitleg">Klik op een voorwerp om het te onderzoeken.</p>
+      <p class="uitleg">Klik op een voorwerp om het te onderzoeken. Wat je vindt, komt in je inventaris en je notitieboek.</p>
     </section>
 
-    <!-- ================= PUZZEL 1: LAPTOP ================= -->
+    <!-- ================= LAPTOP ================= -->
     <section data-scherm="laptop" hidden>
       <div class="puzzel">
-        <div class="kop">Puzzel 1 van 3</div>
+        <div class="kop">Laptop</div>
         <h2>Het beveiligingslogboek</h2>
-        <p>De laptop is vergrendeld. Het logboek van het beveiligingssysteem toont alles wat er vanavond in het gebouw gebeurde. Op een plakbriefje op het scherm staat: <em>"Toegangscode = de cijfers van het lab, van vroeg naar laat."</em></p>
+        <p>De laptop is vergrendeld. Het logboek toont alles wat er vanavond in het gebouw gebeurde. Op een plakbriefje op het scherm staat: <em>"Toegangscode = de cijfers van het lab, van vroeg naar laat."</em></p>
         <div class="scherm-laptop">
           <div>&gt; beveiligingssysteem.log</div>
           <table>
@@ -207,57 +271,98 @@
           <p class="hint-tekst" data-hint-tekst></p>
         </div>
         <div class="bewijsstuk" data-bewijsstuk hidden></div>
+        <div class="gebruik" data-gebruik-opties data-doel="laptop" hidden></div>
+        <p class="gebruik-melding" data-gebruik-melding role="status"></p>
         <button class="knop stil terug" data-actie="terug">← Terug naar de kamer</button>
       </div>
     </section>
 
-    <!-- ================= PUZZEL 2: BRIEFJE ================= -->
-    <section data-scherm="briefje" hidden>
+    <!-- ================= PRULLENBAK ================= -->
+    <section data-scherm="prullenbak" hidden>
       <div class="puzzel">
-        <div class="kop">Puzzel 2 van 3</div>
-        <h2>Het versleutelde briefje</h2>
-        <p>Op het bureau ligt een versleuteld briefje. Elke letter is een aantal plaatsen vooruitgeschoven in het alfabet. Hoeveel? Dat vertelde de laptop je. Ontcijfer het hele bericht.</p>
-        <div class="briefje">
-          <p class="code">FHMYJW IJ PFXY</p>
+        <div class="kop">Doorzoeken</div>
+        <h2>De prullenbak</h2>
+        <p>Tussen lege koffiebekers en proppen papier vallen twee dingen op.</p>
+        <div class="vondsten">
+          <div class="vondst briefje-klein">
+            <div class="vondst-label">Verfrommeld briefje</div>
+            <p class="code-klein">HTIJ QFIJ NX ATQY</p>
+          </div>
+          <div class="vondst kaartje">
+            <div class="vondst-label">Treinkaartje</div>
+            <p>B. Brouwer<br>Ingecheckt: Science Park<br>19:42</p>
+          </div>
         </div>
-        <div class="alfabet" aria-hidden="true">
-          <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span>
-        </div>
-        <form data-puzzel-form="briefje" class="rij">
-          <input name="antwoord" class="invoer" maxlength="30" autocomplete="off" placeholder="Ontcijferd bericht" aria-label="Ontcijferd bericht">
-          <button class="knop" type="submit">Controleer</button>
+        <p class="feedback goed" data-vondst-melding role="status"></p>
+        <button class="knop stil terug" data-actie="terug">← Terug naar de kamer</button>
+      </div>
+    </section>
+
+    <!-- ================= BUREAULA ================= -->
+    <section data-scherm="la" hidden>
+      <div class="puzzel">
+        <div class="kop">Bureaula</div>
+        <h2>De bureaula</h2>
+        <p>De la zit op slot met een letterslot van vier letters. Bas Bakker gebruikt nooit gewone wachtwoorden, zegt iedereen.</p>
+        <form data-puzzel-form="la" class="rij">
+          <input name="antwoord" class="invoer" maxlength="6" autocomplete="off" placeholder="Vier letters" aria-label="Code van de la">
+          <button class="knop" type="submit">Open de la</button>
         </form>
         <p class="feedback" data-feedback role="status"></p>
         <div class="hintregel">
-          <button class="knop stil" data-hint="briefje">Hint (−40 punten)</button>
+          <button class="knop stil" data-hint="la">Hint (−40 punten)</button>
           <p class="hint-tekst" data-hint-tekst></p>
         </div>
         <div class="bewijsstuk" data-bewijsstuk hidden></div>
+        <div class="gebruik" data-gebruik-opties data-doel="la" hidden></div>
+        <p class="gebruik-melding" data-gebruik-melding role="status"></p>
         <button class="knop stil terug" data-actie="terug">← Terug naar de kamer</button>
       </div>
     </section>
 
-    <!-- ================= PUZZEL 3: KLUIS ================= -->
+    <!-- ================= WHITEBOARD ================= -->
+    <section data-scherm="whiteboard" hidden>
+      <div class="puzzel">
+        <div class="kop">Onderzoeken</div>
+        <h2>Het whiteboard</h2>
+        <div data-donker>
+          <div class="bord">
+            <span>E = m · c²</span><span>v = s / t</span><span>H₂O</span><span class="rood">Wedstrijd morgen 09:00!</span>
+          </div>
+          <p>Formules en een herinnering aan de wedstrijd. Als je schuin kijkt, zie je hier en daar vage vlekken, alsof er iets staat dat je met gewoon licht niet kunt lezen.</p>
+        </div>
+        <div data-licht hidden>
+          <div class="bord uv">
+            <table class="pogingen">
+              <tbody>
+                <tr><td class="poging">186</td><td>Geen enkel cijfer klopt.</td></tr>
+                <tr><td class="poging">013</td><td>Eén cijfer klopt, maar staat op de verkeerde plek.</td></tr>
+                <tr><td class="poging">906</td><td>Eén cijfer klopt, maar staat op de verkeerde plek.</td></tr>
+                <tr><td class="poging">039</td><td>Twee cijfers kloppen, maar staan allebei op de verkeerde plek.</td></tr>
+                <tr><td class="poging">824</td><td>Eén cijfer klopt en staat op de goede plek.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Kraakpogingen voor de kluis, geschreven met onzichtbare inkt.</p>
+        </div>
+        <div class="gebruik" data-gebruik-opties data-doel="whiteboard" hidden></div>
+        <p class="gebruik-melding" data-gebruik-melding role="status"></p>
+        <button class="knop stil terug" data-actie="terug">← Terug naar de kamer</button>
+      </div>
+    </section>
+
+    <!-- ================= KLUIS ================= -->
     <section data-scherm="kluis" hidden>
       <div class="puzzel">
-        <div class="kop">Puzzel 3 van 3</div>
-        <h2>De laatste kluis</h2>
-        <p>Achter de kast staat een kluis met een cijferslot. De code bestaat uit drie <strong>verschillende</strong> cijfers. Op het gele briefje staan eerdere pogingen, met wat het slot ervan vond.</p>
+        <div class="kop">Kluis</div>
+        <h2>De kluis</h2>
         <div class="kluis-paneel">
           <svg viewBox="0 0 110 110" aria-hidden="true">
             <circle cx="55" cy="55" r="50" fill="#1b2a30" stroke="#9fb5b9" stroke-width="4"/>
             <circle cx="55" cy="55" r="14" fill="#9fb5b9"/>
             <path d="M55 9v12M55 89v12M9 55h12M89 55h12" stroke="#9fb5b9" stroke-width="3"/>
           </svg>
-          <table class="pogingen">
-            <tbody>
-              <tr><td class="poging">186</td><td>Geen enkel cijfer klopt.</td></tr>
-              <tr><td class="poging">013</td><td>Eén cijfer klopt, maar staat op de verkeerde plek.</td></tr>
-              <tr><td class="poging">906</td><td>Eén cijfer klopt, maar staat op de verkeerde plek.</td></tr>
-              <tr><td class="poging">039</td><td>Twee cijfers kloppen, maar staan allebei op de verkeerde plek.</td></tr>
-              <tr><td class="poging">824</td><td>Eén cijfer klopt en staat op de goede plek.</td></tr>
-            </tbody>
-          </table>
+          <p>Een zware kluis met een cijferslot. De code bestaat uit drie <strong>verschillende</strong> cijfers. Raden heeft geen zin: er zijn 720 mogelijkheden.</p>
         </div>
         <form data-puzzel-form="kluis" class="rij">
           <input name="antwoord" class="invoer" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="Code" aria-label="Kluiscode">
@@ -269,11 +374,62 @@
           <p class="hint-tekst" data-hint-tekst></p>
         </div>
         <div class="bewijsstuk" data-bewijsstuk hidden></div>
+        <div class="gebruik" data-gebruik-opties data-doel="kluis" hidden></div>
+        <p class="gebruik-melding" data-gebruik-melding role="status"></p>
         <button class="knop stil terug" data-actie="terug">← Terug naar de kamer</button>
       </div>
     </section>
 
-    <!-- ================= EINDSCHERM ================= -->
+    <!-- ================= PRIKBORD: WIE WAS HET? ================= -->
+    <section data-scherm="prikbord" hidden>
+      <div class="puzzel">
+        <div class="kop">Eindpuzzel</div>
+        <h2>Wie heeft het prototype weggehaald?</h2>
+        <p>Drie mensen hebben een sleutel van het lab. Gebruik het bewijs in je notitieboek. Een verkeerde beschuldiging kost 100 punten.</p>
+        <div class="verdachten">
+          <article class="verdachte">
+            <svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="8" fill="#3b6ea8"/><circle cx="40" cy="30" r="14" fill="#f4efe3"/><path d="M14 80c2-18 12-28 26-28s24 10 26 28z" fill="#f4efe3"/></svg>
+            <h3>Bo Brouwer</h3>
+            <p class="rol">Stagiair</p>
+            <p>"Ik heb vandaag de hele dag aan het prototype gewerkt. Ik was er gek op."</p>
+            <button class="knop" data-beschuldig="stagiair">Beschuldig Bo</button>
+          </article>
+          <article class="verdachte">
+            <svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="8" fill="#3f8f5a"/><circle cx="40" cy="30" r="14" fill="#f4efe3"/><path d="M14 80c2-18 12-28 26-28s24 10 26 28z" fill="#f4efe3"/></svg>
+            <h3>Bas Bakker</h3>
+            <p class="rol">Beheerder van het lab</p>
+            <p>"Ik heb vanavond nog even rondgelopen. Er was wat gedoe met water, maar dat heb ik opgelost."</p>
+            <button class="knop" data-beschuldig="beheerder">Beschuldig Bas</button>
+          </article>
+          <article class="verdachte">
+            <svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="8" fill="#8a4fb0"/><circle cx="40" cy="30" r="14" fill="#f4efe3"/><path d="M14 80c2-18 12-28 26-28s24 10 26 28z" fill="#f4efe3"/></svg>
+            <h3>Dr. Vera Vos</h3>
+            <p class="rol">Concurrerend team</p>
+            <p>"Ons team wint morgen sowieso. Wij hebben dat prototype echt niet nodig."</p>
+            <button class="knop" data-beschuldig="concurrent">Beschuldig Vera</button>
+          </article>
+        </div>
+        <p class="feedback" data-feedback role="status"></p>
+        <div class="hintregel">
+          <button class="knop stil" data-hint="dader">Hint (−40 punten)</button>
+          <p class="hint-tekst" data-hint-tekst></p>
+        </div>
+        <div class="bewijsstuk ontknoping" data-bewijsstuk hidden></div>
+        <button class="knop stil terug" data-actie="terug">← Terug naar de kamer</button>
+      </div>
+    </section>
+
+    <!-- ================= NOTITIEBOEK ================= -->
+    <section data-scherm="notitieboek" hidden>
+      <div class="notitieboek">
+        <h2>Notitieboek</h2>
+        <p class="zacht">Alles wat je tot nu toe hebt ontdekt.</p>
+        <ol class="notities" data-notitieboek-lijst></ol>
+        <button class="knop" data-actie="sluit-notitieboek">Sluit notitieboek</button>
+      </div>
+    </section>
+
+<!-- ================= EINDSCHERM ================= -->
     <section data-scherm="einde" hidden>
       <div class="certificaat">
         <div class="stempel">Mysterie opgelost</div>
