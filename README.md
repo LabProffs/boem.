@@ -84,11 +84,15 @@ de spelers.
 
 ## Hoofdissues
 
-Hieronder staan de vier hoofdissues van ons project.
-Via deze Issues houden we de ontwikkeling en
+Hieronder staat de hoofdissue van nu van ons project.
+Via deze Issue houden we de ontwikkeling en
 voortgang van Mystery Box bij.
-
 - [I) Verbetering]https://github.com/LabProffs/boem./issues/21
+
+Deze issues moeten hieronder reageren:
+- [L) Eindcontrole]https://github.com/LabProffs/boem./issues/25
+- [K) Hertests]https://github.com/LabProffs/boem./issues/24
+- [J) Klantwaarde]https://github.com/LabProffs/boem./issues/23
 
 ## Teamleden en rolverdeling
 
