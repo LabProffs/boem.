@@ -106,14 +106,14 @@ De tijdbonus wordt kleiner hoe langer je erover doet, en is na 30 minuten op.
 
 ## Hoofdissues
 
-Hieronder staat de hoofdissue van nu van ons project.
-Via deze Issue houden we de ontwikkeling en
+Hieronder staan de hoofdissues van nu van ons project.
+Via deze Issues houden we de ontwikkeling en
 voortgang van Mystery Box bij.
 
 - [D) Klantvraag en ontwerp](https://github.com/LabProffs/boem./issues/16)
 - [E) Bouw en eerste tests](https://github.com/LabProffs/boem./issues/20)
-- [I) Verbetering en hertests](https://github.com/LabProffs/boem./issues/21)
-- [M) Uitleg en samenwerking](https://github.com/LabProffs/boem./issues/17)
+- [I) Verbetering en hertests](https://github.com/LabProffs/boem./issues/21) 
+- [M) Uitleg en samenwerking](https://github.com/LabProffs/boem./issues/17) !!
 
 Reacties onder I: [J) Klantwaarde](https://github.com/LabProffs/boem./issues/23) · [K) Hertests](https://github.com/LabProffs/boem./issues/24) · [L) Eindcontrole](https://github.com/LabProffs/boem./issues/25)
 
