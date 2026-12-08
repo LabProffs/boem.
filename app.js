@@ -240,7 +240,7 @@ export const PUNTEN = {
 };
 
 // Persoonlijke Mystery Box: velden in de link en hun maximale lengte
-// Voorbeeld: index.html?voor=Lisa&van=Sam&bericht=Gefeliciteerd!
+// De link wordt index.html?box=... ; oude links als index.html?voor=Lisa&bericht=Hoera blijven werken
 export const MAX_LENGTE = { voor: 30, van: 30, bericht: 200 };
 
 // "-v3": nieuwe opbouw van het dossier, oude voortgang wordt niet meer gebruikt
@@ -318,27 +318,76 @@ export function berekenScore({
 }
 
 /**
- * Leest de persoonlijke gegevens uit het stukje na het vraagteken in de link.
- * leesPersonalisatie("?voor=Lisa&bericht=Hoera") → { voor: "Lisa", van: "", bericht: "Hoera" }
- * Geeft null als er geen naam én geen boodschap in staat. Te lange tekst wordt afgekapt.
+ * Maakt van tekst een code die je niet meer gewoon kunt lezen (Base64url).
+ * Zo staat de geheime boodschap niet leesbaar in de adresbalk.
+ * Let op: dit is verbergen, geen beveiliging. Wie de code bewust ontcijfert, kan de tekst nog lezen.
+ * codeerGegevens('{"voor":"Lisa"}') → "eyJ2b29yIjoiTGlzYSJ9"
  */
-export function leesPersonalisatie(zoektekst) {
-  const params = new URLSearchParams(zoektekst || "");
+export function codeerGegevens(tekst) {
+  const bytes = new TextEncoder().encode(String(tekst)); // ook é, ë en emoji werken
+  let binair = "";
+  for (const byte of bytes) binair += String.fromCharCode(byte);
+  return btoa(binair).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/** Zet een code van codeerGegevens weer om naar tekst. Geeft null bij een kapotte code. */
+export function decodeerGegevens(code) {
+  try {
+    let base64 = String(code).replace(/-/g, "+").replace(/_/g, "/");
+    while (base64.length % 4) base64 += "=";
+    const binair = atob(base64);
+    const bytes = Uint8Array.from(binair, (teken) => teken.charCodeAt(0));
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return null;
+  }
+}
+
+/** Maakt de velden schoon: alleen tekst, zonder spaties aan de randen, niet te lang. */
+function schoonPersoonlijk(bron) {
   const gegevens = {};
   for (const veld of Object.keys(MAX_LENGTE)) {
-    gegevens[veld] = (params.get(veld) || "").trim().slice(0, MAX_LENGTE[veld]);
+    const waarde = bron && typeof bron[veld] === "string" ? bron[veld] : "";
+    gegevens[veld] = waarde.trim().slice(0, MAX_LENGTE[veld]);
   }
   return gegevens.voor || gegevens.bericht ? gegevens : null;
 }
 
-/** Maakt de link die je naar een klant stuurt. */
+/**
+ * Leest de persoonlijke gegevens uit het stukje na het vraagteken in de link.
+ *   Nieuwe links: ?box=<code>                       → de gegevens zijn niet leesbaar in de adresbalk
+ *   Oude links:   ?voor=Lisa&van=Sam&bericht=Hoera  → blijven werken
+ * Geeft null als er geen naam én geen boodschap in staat, of als de code kapot is
+ * (dan wordt het gewoon een normale Mystery Box). Te lange tekst wordt afgekapt.
+ */
+export function leesPersonalisatie(zoektekst) {
+  const params = new URLSearchParams(zoektekst || "");
+  if (params.has("box")) {
+    const tekst = decodeerGegevens(params.get("box"));
+    if (tekst === null) return null;
+    try {
+      return schoonPersoonlijk(JSON.parse(tekst));
+    } catch {
+      return null;
+    }
+  }
+  const oud = {};
+  for (const veld of Object.keys(MAX_LENGTE)) oud[veld] = params.get(veld) || "";
+  return schoonPersoonlijk(oud);
+}
+
+/**
+ * Maakt de link die je naar een klant stuurt. De gegevens staan gecodeerd in ?box=...
+ * maakPersoonlijkeLink("https://site.nl/index.html", { voor: "Lisa" }) → "https://site.nl/index.html?box=eyJ2b29yIjoiTGlzYSJ9"
+ */
 export function maakPersoonlijkeLink(basisUrl, gegevens) {
   const url = new URL(basisUrl);
   url.search = "";
   url.hash = "";
-  for (const veld of Object.keys(MAX_LENGTE)) {
-    const waarde = String(gegevens[veld] || "").trim().slice(0, MAX_LENGTE[veld]);
-    if (waarde) url.searchParams.set(veld, waarde);
+  const schoon = schoonPersoonlijk(gegevens);
+  if (schoon) {
+    const alleenGevuld = Object.fromEntries(Object.entries(schoon).filter(([, waarde]) => waarde));
+    url.searchParams.set("box", codeerGegevens(JSON.stringify(alleenGevuld)));
   }
   return url.toString();
 }
