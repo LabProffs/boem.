@@ -64,6 +64,9 @@ Bewijs per fase:
 - **Hertests (K):** [Kwaliteit (K)](https://github.com/LabProffs/boem./issues/21#issuecomment-7476633384)
 - **Eindcontrole (L):** [Manager (L)](https://github.com/LabProffs/boem./issues/21#issuecomment-7529299689)
 
+### Kernfunctie
+Onze belangrijkste functie, die na elke wijziging moet blijven werken: **een klant maakt een persoonlijke Mystery Box, de ontvanger speelt hem uit, en daarna staat de geheime boodschap op het certificaat.** Dit controleren we met zes automatische tests in `tests.js` (onderdeel 5) en met de twee situaties hierboven.
+
 ## Code en demo
 
 - **Demo:** <https://labproffs.github.io/boem./>
