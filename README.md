@@ -58,7 +58,11 @@ Via deze issues houden we de ontwikkeling en voortgang van Mystery Box bij.
 - [I) Verbetering en hertests](https://github.com/LabProffs/boem./issues/21)
 - [M) Uitleg en samenwerking](https://github.com/LabProffs/boem./issues/17)
 
-Reacties onder I: [J) Klantwaarde](https://github.com/LabProffs/boem./issues/23) · [K) Hertests](https://github.com/LabProffs/boem./issues/24) · [L) Eindcontrole](https://github.com/LabProffs/boem./issues/25)
+Bewijs per fase:
+- **Verbetering (I):** [Product (I)](https://github.com/LabProffs/boem./issues/21#issuecomment-7524984880)
+- **Klantwaarde (J):** [Marketing (J)](https://github.com/LabProffs/boem./issues/20#issuecomment-7476556050)
+- **Hertests (K):** [Kwaliteit (K)](https://github.com/LabProffs/boem./issues/21#issuecomment-7476633384)
+- **Eindcontrole (L):** [Manager (L)](https://github.com/LabProffs/boem./issues/21#issuecomment-7529299689)
 
 ## Code en demo
 
