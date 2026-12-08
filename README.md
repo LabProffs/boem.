@@ -195,10 +195,15 @@ Gebruik de hints: de derde hint van elke puzzel verklapt bijna het antwoord. Kij
 Ja. Je sleept de kamer opzij om alles te zien. Op een tablet of laptop is het wel prettiger, omdat je dan alles beter kunt lezen.
 
 ## Team en rolverdeling
+Wij werken samen aan het spel met verschillende rollen.
 
-| Rol | GitHub |
-| --- | --- |
-| Manager | @LabProffs |
-| Product | @LabProffs |
-| Marketing | @LabExperts |
-| Kwaliteit | @LabExperts |
+Naam | Rol | GitHub |
+--- | --- | --- |
+Elyse | Manager | @LabProffs |
+Elyse | Product | @LabProffs |
+Rosa | Marketing | @LabExperts |
+Rosa | Kwaliteit | @LabExperts |
+
+### Gebruik van AI
+
+Bij het bouwen van de code en het schrijven van teksten hebben we hulp gehad van Claude (AI). De keuzes voor het spel, het testen en het plaatsen op GitHub hebben we zelf gedaan. Meer uitleg volgt bij het mondeling.
