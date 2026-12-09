@@ -69,10 +69,12 @@ Onze belangrijkste functie, die na elke wijziging moet blijven werken: **een kla
 
 ## Code en demo
 
-- **Demo verbeterde versie (I):** <https://labproffs.github.io/boem./>, [commit 7f7ec5f](https://github.com/LabProffs/boem./commit/7f7ec5fa4ad14943aab7e5d67429a835dfc2756c). De geheime boodschap staat niet meer leesbaar in de link.
-- **Demo eerste versie (F):** <https://labproffs.github.io/boem./v1/>, [commit 9f075a4](https://github.com/LabProffs/boem./commit/9f075a4b944d2c3075fc55c10d390c832a49b707) (4 december)
+- **Demo:** <https://labproffs.github.io/boem./>
 - **Broncode:** <https://github.com/LabProffs/boem.>
-- **Tests:** `node tests.js`, 17 van 17 geslaagd
+- **Eerste versie (4 december, onder E):** [commit 38198d6](https://github.com/LabProffs/boem./commit/38198d6964e216d6438ab655092a3af812a9939f)
+- **Verbeterde versie (I, hertest bij K):** [commit 7f7ec5f](https://github.com/LabProffs/boem./commit/7f7ec5fa4ad14943aab7e5d67429a835dfc2756c). De geheime boodschap staat niet meer leesbaar in de link.
+ 
+De demo laat altijd de nieuwste versie uit `main` zien.
 
 ### Bestanden
 
