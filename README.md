@@ -210,7 +210,3 @@ Elyse | Manager | @LabProffs |
 Elyse | Product | @LabProffs |
 Rosa | Marketing | @LabExperts |
 Rosa | Kwaliteit | @LabExperts |
-
-### Gebruik van AI
-
-Bij het bouwen van de code en het schrijven van teksten hebben we hulp gehad van Claude (AI). De keuzes voor het spel, het testen en het plaatsen op GitHub hebben we zelf gedaan. Meer uitleg volgt bij het mondeling.
