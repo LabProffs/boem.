@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mystery Box – Dossier 001</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="balk">
+    <div class="logo">Mystery <b>Box</b></div>
+    <div class="klok" aria-label="Speeltijd"><span data-timer>00:00</span></div>
+  </header>
+
+  <main>
+    <!-- ================= STARTSCHERM ================= -->
+    <section data-scherm="start">
+      <div class="dossier">
+        <div class="stempel">Dossier 001</div>
+        <h1>Het verdwenen prototype</h1>
+        <p class="verhaal">Het is 20:45 uur. Morgen vindt de grote uitvinderswedstrijd plaats, maar het winnende prototype is spoorloos verdwenen uit het laboratorium. De beveiligingscamera is uitgevallen, de computer is vergrendeld en er ligt een vreemd gecodeerd briefje op tafel.</p>
+        <p class="verhaal">Jij bent ingeschakeld om het mysterie op te lossen. Kun je het prototype terugvinden voordat de wedstrijd begint?</p>
+        <label for="naam">Naam van de detective</label>
+        <input id="naam" class="invoer" data-spelernaam autocomplete="off" placeholder="Bijvoorbeeld: Sam" maxlength="30">
+        <button class="knop" data-actie="start">Open het dossier</button>
+      </div>
+    </section>
+
+    <!-- ================= DE KAMER ================= -->
+    <section data-scherm="kamer" hidden>
+      <div class="kamer">
+        <div class="lamp" aria-hidden="true"></div>
+        <div class="bureau">
+          <button class="object" data-open="laptop">
+            <svg viewBox="0 0 170 120" aria-hidden="true">
+              <rect x="25" y="8" width="120" height="80" rx="6" fill="#26363c"/>
+              <rect x="32" y="15" width="106" height="66" rx="2" fill="#071014"/>
+              <rect x="40" y="26" width="50" height="5" rx="2" fill="#3dd68c" opacity=".8"/>
+              <rect x="40" y="38" width="76" height="4" rx="2" fill="#3dd68c" opacity=".45"/>
+              <rect x="40" y="48" width="64" height="4" rx="2" fill="#3dd68c" opacity=".45"/>
+              <rect x="70" y="60" width="30" height="12" rx="3" fill="none" stroke="#e5484d" stroke-width="2"/>
+              <path d="M10 92h150l-10 16H20z" fill="#3a4f57"/>
+              <rect x="70" y="94" width="30" height="4" rx="2" fill="#26363c"/>
+            </svg>
+            <span class="naam">Laptop</span>
+            <span class="status"></span>
+          </button>
+
+          <button class="object" data-open="briefje">
+            <svg viewBox="0 0 170 120" aria-hidden="true">
+              <g transform="rotate(-8 85 70)">
+                <rect x="40" y="40" width="96" height="70" rx="2" fill="#f4efe3"/>
+                <rect x="40" y="40" width="96" height="10" fill="#e9dfc8"/>
+                <rect x="54" y="62" width="58" height="8" rx="2" fill="#2a2420" opacity=".8"/>
+                <rect x="54" y="78" width="70" height="3" rx="1" fill="#2a2420" opacity=".3"/>
+                <rect x="54" y="88" width="48" height="3" rx="1" fill="#2a2420" opacity=".3"/>
+              </g>
+              <rect x="112" y="38" width="8" height="70" rx="3" fill="#e5484d" transform="rotate(30 116 73)"/>
+            </svg>
+            <span class="naam">Briefje</span>
+            <span class="status"></span>
+          </button>
+
+          <button class="object" data-open="kluis">
+            <svg viewBox="0 0 170 120" aria-hidden="true">
+              <rect x="38" y="6" width="94" height="106" rx="6" fill="#3a4f57"/>
+              <rect x="46" y="14" width="78" height="90" rx="4" fill="#2b3d44"/>
+              <circle cx="85" cy="56" r="22" fill="#1b2a30" stroke="#9fb5b9" stroke-width="3"/>
+              <circle cx="85" cy="56" r="6" fill="#9fb5b9"/>
+              <path d="M85 34v8M85 70v8M63 56h8M99 56h8" stroke="#9fb5b9" stroke-width="2"/>
+              <rect x="112" y="48" width="6" height="18" rx="3" fill="#c9d6d8"/>
+            </svg>
+            <span class="naam">Kluis</span>
+            <span class="status"></span>
+          </button>
+        </div>
+      </div>
+      <p class="melding" data-kamer-melding role="status"></p>
+      <p class="uitleg">Klik op een voorwerp om het te onderzoeken.</p>
+    </section>
+
+    <!-- ================= PUZZEL 1: LAPTOP ================= -->
+    <section data-scherm="laptop" hidden>
+      <div class="puzzel">
+        <div class="kop">Puzzel 1 van 3</div>
+        <h2>De beveiligingsbeelden</h2>
+        <p>De laptop is vergrendeld. In het systeemlogboek staan vier gebeurtenissen. Zet ze van vroeg naar laat en voer de cijfers in die volgorde in.</p>
+        <div class="scherm-laptop">
+          <div>&gt; beveiligingssysteem.log</div>
+          <table>
+            <thead><tr><th>Tijdstip</th><th>Cijfer</th></tr></thead>
+            <tbody>
+              <tr><td>20:24</td><td>7</td></tr>
+              <tr><td>20:13</td><td>4</td></tr>
+              <tr><td>20:38</td><td>2</td></tr>
+              <tr><td>20:19</td><td>9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <form data-puzzel-form="laptop" class="rij">
+          <input name="antwoord" class="invoer" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Toegangscode" aria-label="Toegangscode">
+          <button class="knop" type="submit">Ontgrendel de laptop</button>
+        </form>
+        <p class="feedback" data-feedback role="status"></p>
+        <div class="hintregel">
+          <button class="knop stil" data-hint="laptop">Hint (−40 punten)</button>
+          <p class="hint-tekst" data-hint-tekst></p>
+        </div>
+        <div class="bewijsstuk" data-bewijsstuk hidden></div>
+        <button class="knop stil terug" data-actie="terug">← Terug naar de kamer</button>
+      </div>
+    </section>
+
+    <!-- ================= PUZZEL 2: BRIEFJE ================= -->
+    <section data-scherm="briefje" hidden>
+      <div class="puzzel">
+        <div class="kop">Puzzel 2 van 3</div>
+        <h2>Het geheime briefje</h2>
+        <p>Op het bureau ligt een gecodeerd briefje. Ontcijfer het woord om te weten waar de volgende aanwijzing ligt.</p>
+        <div class="briefje">
+          <p class="code">NDVW</p>
+          <p><em>"Iedere letter is drie plaatsen vooruitgeschoven."</em></p>
+        </div>
+        <div class="alfabet" aria-hidden="true">
+          <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span>
+        </div>
+        <form data-puzzel-form="briefje" class="rij">
+          <input name="antwoord" class="invoer" maxlength="10" autocomplete="off" placeholder="Ontcijferd woord" aria-label="Ontcijferd woord">
+          <button class="knop" type="submit">Controleer</button>
+        </form>
+        <p class="feedback" data-feedback role="status"></p>
+        <div class="hintregel">
+          <button class="knop stil" data-hint="briefje">Hint (−40 punten)</button>
+          <p class="hint-tekst" data-hint-tekst></p>
+        </div>
+        <div class="bewijsstuk" data-bewijsstuk hidden></div>
+        <button class="knop stil terug" data-actie="terug">← Terug naar de kamer</button>
+      </div>
+    </section>
+
+    <!-- ================= PUZZEL 3: KLUIS ================= -->
+    <section data-scherm="kluis" hidden>
+      <div class="puzzel">
+        <div class="kop">Puzzel 3 van 3</div>
+        <h2>De laatste kluis</h2>
+        <p>In de kast staat een kluis met een cijferslot van drie cijfers.</p>
+        <div class="kluis-paneel">
+          <svg viewBox="0 0 110 110" aria-hidden="true">
+            <circle cx="55" cy="55" r="50" fill="#1b2a30" stroke="#9fb5b9" stroke-width="4"/>
+            <circle cx="55" cy="55" r="14" fill="#9fb5b9"/>
+            <path d="M55 9v12M55 89v12M9 55h12M89 55h12" stroke="#9fb5b9" stroke-width="3"/>
+          </svg>
+          <ul>
+            <li>De code bestaat uit de cijfers 2, 5 en 8, allemaal één keer gebruikt.</li>
+            <li>De 8 staat direct links van de 2.</li>
+            <li>De 5 staat niet op de laatste positie.</li>
+          </ul>
+        </div>
+        <form data-puzzel-form="kluis" class="rij">
+          <input name="antwoord" class="invoer" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Code" aria-label="Kluiscode">
+          <button class="knop" type="submit">Open de kluis</button>
+        </form>
+        <p class="feedback" data-feedback role="status"></p>
+        <div class="hintregel">
+          <button class="knop stil" data-hint="kluis">Hint (−40 punten)</button>
+          <p class="hint-tekst" data-hint-tekst></p>
+        </div>
+        <div class="bewijsstuk" data-bewijsstuk hidden></div>
+        <button class="knop stil terug" data-actie="terug">← Terug naar de kamer</button>
+      </div>
+    </section>
+
+    <!-- ================= EINDSCHERM ================= -->
+    <section data-scherm="einde" hidden>
+      <div class="certificaat">
+        <div class="stempel">Mysterie opgelost</div>
+        <p>Dit detectivecertificaat wordt uitgereikt aan</p>
+        <p class="naam" data-eind-naam>Detective</p>
+        <p>voor het oplossen van <strong>Dossier 001 – Het verdwenen prototype</strong> op <span data-eind-datum></span>.</p>
+        <div class="cijfers">
+          <div><strong data-eind-tijd>00:00</strong><span>speeltijd</span></div>
+          <div><strong data-eind-score>0</strong><span>punten (max. 1000)</span></div>
+        </div>
+        <button class="knop" data-actie="opnieuw">Opnieuw spelen</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
